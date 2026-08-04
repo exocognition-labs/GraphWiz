@@ -1,0 +1,37 @@
+# Hugging Face / transformers stack
+huggingface-hub>=0.20.0
+transformers>=4.36.0
+tokenizers>=0.15.0
+sentence-transformers>=2.7.0
+datasets>=2.14.0
+
+# Torch + ML libs (unpinned — pip picks the right wheel for your platform/Python)
+torch>=2.1.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+scipy>=1.11.0
+hnswlib==0.8.0
+
+# GraphRAG and NLP
+networkx>=3.1
+spacy>=3.6.0
+rank-bm25==0.2.2
+
+# Data processing
+pandas>=2.0.0
+rdflib>=6.3.0
+SPARQLWrapper>=2.0.0
+
+# Web interface
+streamlit>=1.28.0
+altair>=5.0.0
+pydeck>=0.8.0
+pillow>=10.0.0
+
+# Utilities
+tqdm>=4.65.0
+requests>=2.31.0
+python-dateutil>=2.8.0
+pytz>=2024.1
+PyYAML>=6.0
+openai>=1.30.0

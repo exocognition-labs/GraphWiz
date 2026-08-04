@@ -1,0 +1,761 @@
+/Users/hirthickraj/Projects/graphwiz-ireland/.venv/lib/python3.10/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Loading RAG engine modules…
+
+================================================================================
+GraphWiz Ireland — RAG Quality Test Suite
+Started: 2026-05-10 16:43:05
+================================================================================
+  Building hybrid retriever…
+[INFO] Loading hybrid retriever components...
+[INFO] Loaded 86316 chunks
+[INFO] Loaded GraphRAG index with 16 communities
+[SUCCESS] Hybrid retriever initialized
+[INFO] Loading pre-built indexes...
+[SUCCESS] Indexes loaded successfully
+  Loaded pre-built HNSW/BM25 indexes
+  Connecting to Groq LLM…
+[INFO] GroqLLM ready — model: llama-3.1-8b-instant
+[INFO] GroqLLM ready — model: qwen-qwq-32b
+[INFO] GroqLLM ready — model: llama-3.3-70b-versatile
+  Connecting to VRTI-KG…
+[INFO] VRTIKGRetriever initialised  endpoint=https://virtuoso.virtualtreasury.ie/sparql/
+[INFO] Wikidata Reverse Search initialized
+  VRTI-KG ready
+
+Engine ready. Starting tests…
+
+────────────────────────────────────────────────────────────────────────────────
+[01/22]  [BIO-person]  Who was Michael Collins?
+
+[Orchestrator] ─── Query: 'Who was Michael Collins?' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=person, entities=['Michael Collins'], year_range=None, location=None, gender=None, occupations=[]
+[Agent 2+3] DirectNameSearch ▸ named person fast-path…
+  [DirectNameSearch] surname 'Collins' → 1 result(s)
+  → 1 result(s) from VRTI-KG (name search)
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  [Agent 4] person query → wiki_query='Michael Collins Ireland'
+  → 5 Wikipedia chunks
+[Orchestrator] Relevance gate: kept 1 of original results
+[Agent 5] SynthesisAgent ▸ generating answer…
+  → answer: 2187 chars
+[Orchestrator] ─── done in 5.11s ───
+
+  Grade   : PASS
+  VRTI    : used=True (expect=True) ✓
+  Keywords: 3/3 ['Collins', 'independence', 'Cork'] ✓
+  Sources : VRTI=1, Wikipedia=3
+  Intent  : type=person  entities=['Michael Collins']  loc=None
+  Time    : 5.11s
+
+  === ANSWER (first 700 chars) ===
+  Michael Collins was a pivotal figure in Irish history, a revolutionary and politician who played a leading role in the country's struggle for independence against the United Kingdom [1]. Born on 16 October 1890, in Cork, Ireland, Collins was a key figure in the early-20th century Irish independence movement [1]. He is best known for his occupation as a politician, military officer, and statesperson, with a career that spanned from 1890 to 1922 [1]. Collins' life was marked by his active participation in the Irish Republican Army (IRA) and his subsequent roles in the government of the self-declared Irish Republic, including Minister for Home Affairs and Minister for Finance [3].
+  
+  Collins' sig
+  … [1487 more chars]
+
+  SPARQL used: PREFIX crm: <http://erlangen-crm.org/current/> PREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/…
+
+────────────────────────────────────────────────────────────────────────────────
+[02/22]  [BIO-person]  Tell me about Daniel O'Connell
+
+[Orchestrator] ─── Query: 'Tell me about Daniel O'Connell' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=person, entities=["Daniel O'Connell"], year_range=None, location=None, gender=None, occupations=[]
+[Agent 2+3] DirectNameSearch ▸ named person fast-path…
+  [DirectNameSearch] surname 'O'Connell' → 3 result(s)
+  → 3 result(s) from VRTI-KG (name search)
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  [Agent 4] person query → wiki_query='Daniel O'Connell Ireland'
+  → 5 Wikipedia chunks
+[Orchestrator] Relevance gate: kept 3 of original results
+[Agent 5] SynthesisAgent ▸ generating answer…
+  → answer: 2411 chars
+[Orchestrator] ─── done in 6.24s ───
+
+  Grade   : PASS
+  VRTI    : used=True (expect=True) ✓
+  Keywords: 3/3 ["O'Connell", 'Catholic', 'emancipation'] ✓
+  Sources : VRTI=2, Wikipedia=1
+  Intent  : type=person  entities=["Daniel O'Connell"]  loc=None
+  Time    : 6.24s
+
+  === ANSWER (first 700 chars) ===
+  Daniel O'Connell was a renowned Irish political leader, barrister, and writer, who played a pivotal role in shaping the country's history during the 19th century [1]. Born on August 6, 1775, in Ireland, Kerry [1], O'Connell is widely regarded as one of the most influential figures in Irish history, known for his tireless advocacy for Catholic emancipation and his commitment to non-violent resistance. As a politician, he was a key figure in the struggle for Irish rights, and his legacy continues to be felt to this day.
+  
+  According to the Dictionary of Irish Biography, O'Connell lived a long and active life, spanning from 1775 to 1847, and was occupied as a politician, barrister, and writer [1]
+  … [1711 more chars]
+
+  SPARQL used: PREFIX crm: <http://erlangen-crm.org/current/> PREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/…
+
+────────────────────────────────────────────────────────────────────────────────
+[03/22]  [BIO-person]  Who was Grace O'Malley?
+
+[Orchestrator] ─── Query: 'Who was Grace O'Malley?' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=person, entities=["Grace O'Malley"], year_range=None, location=None, gender=None, occupations=[]
+[Agent 2+3] DirectNameSearch ▸ named person fast-path…
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q1242028: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q1242028&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q262705: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q262705&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q60831114: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q60831114&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q7823086: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q7823086&format=json&props=claims%7Cdescriptions&languages=en
+  [DirectNameSearch] surname 'O'Malley' → 5 result(s)
+  → 5 result(s) from VRTI-KG (name search)
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  [Agent 4] person query → wiki_query='Grace O'Malley Ireland'
+  → 2 Wikipedia chunks
+[Orchestrator] Relevance gate: kept 5 of original results
+[Agent 5] SynthesisAgent ▸ generating answer…
+  → answer: 2010 chars
+[Orchestrator] ─── done in 5.12s ───
+
+  Grade   : PASS
+  VRTI    : used=True (expect=True) ✓
+  Keywords: 2/3 ["O'Malley", 'pirate'] ✓
+  Sources : VRTI=4, Wikipedia=1
+  Intent  : type=person  entities=["Grace O'Malley"]  loc=None
+  Time    : 5.12s
+
+  === ANSWER (first 700 chars) ===
+  Grace O'Malley, also known as Gráinne Ní Mháille, was a renowned Irish pirate queen, sailor, and clan leader who played a significant role in Irish history, particularly during the 16th century [3]. She is considered one of the most famous female pirates in history and a symbol of Irish resistance against English rule. Born on December 31, 1530, and died on December 31, 1603, O'Malley was a member of the powerful O'Malley clan in western Ireland [3]. As a skilled sailor and leader, she commanded a fleet of ships and was known for her bravery, intelligence, and strategic thinking.
+  
+  According to the Dictionary of Irish Biography, O'Malley's life spanned from 1530 to 1603, and she was active du
+  … [1310 more chars]
+
+  SPARQL used: PREFIX crm: <http://erlangen-crm.org/current/> PREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/…
+
+────────────────────────────────────────────────────────────────────────────────
+[04/22]  [BIO-person]  Who was W.B. Yeats?
+
+[Orchestrator] ─── Query: 'Who was W.B. Yeats?' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=person, entities=['W.B. Yeats'], year_range=None, location=None, gender=None, occupations=[]
+[Agent 2+3] DirectNameSearch ▸ named person fast-path…
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q4768902: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q4768902&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q5548182: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q5548182&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q5191686: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q5191686&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q5612739: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q5612739&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q560488: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q560488&format=json&props=claims%7Cdescriptions&languages=en
+  [DirectNameSearch] surname 'Yeats' → 5 result(s)
+  → 5 result(s) from VRTI-KG (name search)
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  [Agent 4] person query → wiki_query='W.B. Yeats Ireland'
+  → 5 Wikipedia chunks
+[Orchestrator] Relevance gate: kept 5 of original results
+[Agent 5] SynthesisAgent ▸ generating answer…
+  → answer: 2087 chars
+[Orchestrator] ─── done in 6.39s ───
+
+  Grade   : PASS
+  VRTI    : used=True (expect=True) ✓
+  Keywords: 2/3 ['Yeats', 'poet'] ✓
+  Sources : VRTI=4, Wikipedia=1
+  Intent  : type=person  entities=['W.B. Yeats']  loc=None
+  Time    : 6.39s
+
+  === ANSWER (first 700 chars) ===
+  W.B. Yeats was a renowned Irish poet, playwright, and politician who played a significant role in the Irish literary revival of the late 19th and early 20th centuries. Unfortunately, the provided sources do not contain direct information about W.B. Yeats, as they focus on other individuals with the same surname. However, based on general knowledge, W.B. Yeats is widely regarded as one of the most important figures in 20th-century literature, and his work had a profound impact on modern poetry and theatre.
+  
+  Since the provided sources [1, 2, 3, 4] are from the Dictionary of Irish Biography and focus on different individuals (Anne Butler Yeats, Bertha Georgie Yeats, Elizabeth Corbet Yeats, and 
+  … [1387 more chars]
+
+  SPARQL used: PREFIX crm: <http://erlangen-crm.org/current/> PREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/…
+
+────────────────────────────────────────────────────────────────────────────────
+[05/22]  [BIO-person]  Describe the life of Patrick Pearse
+
+[Orchestrator] ─── Query: 'Describe the life of Patrick Pearse' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=person, entities=['Patrick Pearse'], year_range=None, location=None, gender=None, occupations=['writer']
+[Agent 2+3] DirectNameSearch ▸ named person fast-path…
+  [DirectNameSearch] 'Patrick Pearse' → 1 raw, kept 1 after scoring
+  → 1 result(s) from VRTI-KG (name search)
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  [Agent 4] person query → wiki_query='Patrick Pearse Ireland'
+  → 5 Wikipedia chunks
+[Orchestrator] Relevance gate: kept 1 of original results
+[Agent 5] SynthesisAgent ▸ generating answer…
+  → answer: 1666 chars
+[Orchestrator] ─── done in 10.22s ───
+
+  Grade   : PASS
+  VRTI    : used=True (expect=True) ✓
+  Keywords: 2/2 ['Pearse', '1916'] ✓
+  Sources : VRTI=1, Wikipedia=1
+  Intent  : type=person  entities=['Patrick Pearse']  loc=None
+  Time    : 10.22s
+
+  === ANSWER (first 700 chars) ===
+  Patrick Pearse was a pivotal figure in Irish history, a leading revolutionary and writer who played a central role in the Easter Rising of 1916 [1]. Born on November 10, 1879, in Dublin, Ireland, Pearse was a key figure in the fight for Irish independence, and his legacy continues to shape Irish identity and politics to this day. However, the provided Dictionary of Irish Biography source [1] actually refers to a different person, Patrick Pearse O'Malley, born in 1918 and died in 2004, who lived a distinct life. 
+  
+  According to the Dictionary of Irish Biography [1], Patrick Pearse O'Malley was born on April 22, 1918, in Armagh, Northern Ireland, and died on October 11, 2004, in Dublin, Ireland
+  … [966 more chars]
+
+  SPARQL used: PREFIX crm: <http://erlangen-crm.org/current/> PREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/…
+
+────────────────────────────────────────────────────────────────────────────────
+[06/22]  [BIO-person]  Who was Countess Markievicz?
+
+[Orchestrator] ─── Query: 'Who was Countess Markievicz?' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=person, entities=['Countess Markievicz'], year_range=None, location=None, gender=None, occupations=[]
+[Agent 2+3] DirectNameSearch ▸ named person fast-path…
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q195768: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q195768&format=json&props=claims%7Cdescriptions&languages=en
+  [DirectNameSearch] surname 'Markievicz' → 1 result(s)
+  → 1 result(s) from VRTI-KG (name search)
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  [Agent 4] person query → wiki_query='Countess Markievicz Ireland'
+  → 5 Wikipedia chunks
+[Orchestrator] Relevance gate: kept 1 of original results
+[Agent 5] SynthesisAgent ▸ generating answer…
+  → answer: 2172 chars
+[Orchestrator] ─── done in 11.36s ───
+
+  Grade   : PASS
+  VRTI    : used=True (expect=True) ✓
+  Keywords: 1/1 ['Markievicz'] ✓
+  Sources : VRTI=1, Wikipedia=4
+  Intent  : type=person  entities=['Countess Markievicz']  loc=None
+  Time    : 11.36s
+
+  === ANSWER (first 700 chars) ===
+  Countess Markievicz was a pivotal figure in Irish history, a revolutionary, politician, and suffragist who played a significant role in the country's struggle for independence [1]. Born Constance Georgine Markievicz on February 4, 1868, in London, England, she would go on to become one of the most influential women of her time in Ireland [1]. She died on July 15, 1927, in Dublin, Ireland, leaving behind a legacy of courage, conviction, and dedication to the Irish cause [1].
+  
+  As a member of the Anglo-Irish aristocracy, Markievicz's life took a dramatic turn when she became involved in Irish nationalism and socialism [1]. She was a key figure in the Easter Rising of 1916 and was later elected 
+  … [1472 more chars]
+
+  SPARQL used: PREFIX crm: <http://erlangen-crm.org/current/> PREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/…
+
+────────────────────────────────────────────────────────────────────────────────
+[07/22]  [BIO-person]  Tell me about Robert Emmet
+
+[Orchestrator] ─── Query: 'Tell me about Robert Emmet' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=person, entities=['Robert Emmet'], year_range=None, location=None, gender=None, occupations=[]
+[Agent 2+3] DirectNameSearch ▸ named person fast-path…
+  [DirectNameSearch] 'Robert Emmet' → 1 raw, kept 1 after scoring
+  → 1 result(s) from VRTI-KG (name search)
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  [Agent 4] person query → wiki_query='Robert Emmet Ireland'
+  → 5 Wikipedia chunks
+[Orchestrator] Relevance gate: kept 1 of original results
+[Agent 5] SynthesisAgent ▸ generating answer…
+  → answer: 1968 chars
+[Orchestrator] ─── done in 9.17s ───
+
+  Grade   : PASS
+  VRTI    : used=True (expect=True) ✓
+  Keywords: 2/2 ['Emmet', 'rebellion'] ✓
+  Sources : VRTI=1, Wikipedia=3
+  Intent  : type=person  entities=['Robert Emmet']  loc=None
+  Time    : 9.17s
+
+  === ANSWER (first 700 chars) ===
+  Robert Emmet was a significant figure in Irish history, a nationalist leader who played a crucial role in the country's struggle for independence [1]. According to the Dictionary of Irish Biography, Robert Emmet was born on March 4, 1778, and died on September 20, 1803 [1]. He was a politician and a rebel leader who led a failed rebellion against British rule in Ireland in 1803 [1]. 
+  
+  As stated in the Dictionary of Irish Biography, Emmet's occupation was that of a politician and a rebel leader [1]. His key achievement was leading the rebellion, which, although unsuccessful, made him a martyr for the Irish nationalist cause [1]. Emmet's historical significance lies in his role as a symbol of 
+  … [1268 more chars]
+
+  SPARQL used: PREFIX crm: <http://erlangen-crm.org/current/> PREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/…
+
+────────────────────────────────────────────────────────────────────────────────
+[08/22]  [BIO-person]  Who was Wolfe Tone?
+
+[Orchestrator] ─── Query: 'Who was Wolfe Tone?' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=person, entities=['Wolfe Tone'], year_range=None, location=None, gender=None, occupations=[]
+[Agent 2+3] DirectNameSearch ▸ named person fast-path…
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q5544871: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q5544871&format=json&props=claims%7Cdescriptions&languages=en
+  [DirectNameSearch] surname 'Tone' → 5 result(s)
+  → 5 result(s) from VRTI-KG (name search)
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  [Agent 4] person query → wiki_query='Wolfe Tone Ireland'
+  → 5 Wikipedia chunks
+[Orchestrator] Relevance gate: kept 5 of original results
+[Agent 5] SynthesisAgent ▸ generating answer…
+  → answer: 2001 chars
+[Orchestrator] ─── done in 13.43s ───
+
+  Grade   : PASS
+  VRTI    : used=True (expect=True) ✓
+  Keywords: 2/3 ['Tone', 'rebellion'] ✓
+  Sources : VRTI=4, Wikipedia=1
+  Intent  : type=person  entities=['Wolfe Tone']  loc=None
+  Time    : 13.43s
+
+  === ANSWER (first 700 chars) ===
+  Theobald Wolfe Tone was a pivotal figure in Irish history, a leading revolutionary and founding member of the United Irishmen, who played a crucial role in shaping the country's struggle for independence [5]. According to the Dictionary of Irish Biography, there is no direct entry for Wolfe Tone in the provided sources [1, 2, 3, 4]. However, based on the supplementary Wikipedia source [5], we can gather that Wolfe Tone was born in 1763 and died in 1798. He was a key figure in the Irish Rebellion of 1798 and is considered one of the founding fathers of Irish republicanism [5].
+  
+  As a revolutionary, Wolfe Tone was a strong advocate for Irish independence from Britain, and his writings and speec
+  … [1301 more chars]
+
+  SPARQL used: PREFIX crm: <http://erlangen-crm.org/current/> PREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/…
+
+────────────────────────────────────────────────────────────────────────────────
+[09/22]  [BIO-person]  Who was Jonathan Swift?
+
+[Orchestrator] ─── Query: 'Who was Jonathan Swift?' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=person, entities=['Jonathan Swift'], year_range=None, location=None, gender=None, occupations=[]
+[Agent 2+3] DirectNameSearch ▸ named person fast-path…
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q41166: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q41166&format=json&props=claims%7Cdescriptions&languages=en
+  [DirectNameSearch] surname 'Swift' → 1 result(s)
+  → 1 result(s) from VRTI-KG (name search)
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  [Agent 4] person query → wiki_query='Jonathan Swift Ireland'
+  → 5 Wikipedia chunks
+[Orchestrator] Relevance gate: kept 1 of original results
+[Agent 5] SynthesisAgent ▸ generating answer…
+  → answer: 2192 chars
+[Orchestrator] ─── done in 7.99s ───
+
+  Grade   : PASS
+  VRTI    : used=True (expect=True) ✓
+  Keywords: 2/2 ['Swift', 'Gulliver'] ✓
+  Sources : VRTI=1, Wikipedia=1
+  Intent  : type=person  entities=['Jonathan Swift']  loc=None
+  Time    : 7.99s
+
+  === ANSWER (first 700 chars) ===
+  Jonathan Swift was a renowned Irish historical figure, satirist, and Dean of St Patrick's Dublin, who left an indelible mark on the literary world with his biting wit, clever satire, and influential writings [1]. Born on November 30, 1667, in Dublin, Ireland, Swift lived a long and prolific life, passing away on October 19, 1745, at the age of 78 [1]. As a prominent figure in the Early Modern era (1500-1749), Swift's works continue to be widely read, studied, and admired for their insight into the human condition, politics, and society [1].
+  
+  According to the Dictionary of Irish Biography, Swift's active period spanned from 1667 to 1745, during which he produced a vast array of literary works
+  … [1492 more chars]
+
+  SPARQL used: PREFIX crm: <http://erlangen-crm.org/current/> PREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/…
+
+────────────────────────────────────────────────────────────────────────────────
+[10/22]  [BIO-person]  Tell me about Oscar Wilde
+
+[Orchestrator] ─── Query: 'Tell me about Oscar Wilde' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=person, entities=['Oscar Wilde'], year_range=None, location=None, gender=None, occupations=[]
+[Agent 2+3] DirectNameSearch ▸ named person fast-path…
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q30875: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q30875&format=json&props=claims%7Cdescriptions&languages=en
+  [DirectNameSearch] surname 'Wilde' → 1 result(s)
+  → 1 result(s) from VRTI-KG (name search)
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  [Agent 4] person query → wiki_query='Oscar Wilde Ireland'
+  → 5 Wikipedia chunks
+[Orchestrator] Relevance gate: kept 1 of original results
+[Agent 5] SynthesisAgent ▸ generating answer…
+  → answer: 2035 chars
+[Orchestrator] ─── done in 9.21s ───
+
+  Grade   : PASS
+  VRTI    : used=True (expect=True) ✓
+  Keywords: 2/2 ['Wilde', 'Dorian'] ✓
+  Sources : VRTI=1, Wikipedia=2
+  Intent  : type=person  entities=['Oscar Wilde']  loc=None
+  Time    : 9.21s
+
+  === ANSWER (first 700 chars) ===
+  Oscar Wilde was a renowned Irish poet, playwright, and author, best known for his witty humor, clever writings, and iconic works such as "The Picture of Dorian Gray" and "The Importance of Being Earnest" [1]. Born on October 16, 1854, in Dublin, Ireland, Wilde's life was marked by both brilliance and turmoil, leaving an indelible mark on the literary world [1]. He died on November 30, 1900, in Paris, France, at the age of 46 [1].
+  
+  As stated in the Dictionary of Irish Biography, Wilde's full name was Oscar Fingal O'Flahertie Wills Wilde, and he lived a life that spanned the late 19th century, with an active period from 1854 to 1900 [1]. His place of birth, Dublin, played a significant role in
+  … [1335 more chars]
+
+  SPARQL used: PREFIX crm: <http://erlangen-crm.org/current/> PREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/…
+
+────────────────────────────────────────────────────────────────────────────────
+[11/22]  [TEMPORAL]  Who were the most notable Irish writers of the 19th century?
+
+[Orchestrator] ─── Query: 'Who were the most notable Irish writers of the 19th century?' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=general, entities=[], year_range=None, location=None, gender=None, occupations=['writer']
+[Agent 2] SPARQLGenerationAgent ▸ generating SPARQL…
+[WARN] Groq API error (attempt 1/3): Error code: 400 - {'error': {'message': 'The model `qwen-qwq-32b` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+  → Comprehensive fallback query (all people with full attributes)
+[Agent 3] KGRetrievalAgent ▸ executing SPARQL…
+  → 10 result(s) from VRTI-KG
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q76177453: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q76177453&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q6780593: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q6780593&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q8018941: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q8018941&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q28842076: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q28842076&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q14946692: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q14946692&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q5542310: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q5542310&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q109859274: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q109859274&format=json&props=claims%7Cdescriptions&languages=en
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  → 5 Wikipedia chunks
+[Orchestrator] Dropping 10 VRTI results (general/event query)
+[Agent 5] SynthesisAgent ▸ generating answer…
+  → answer: 2151 chars
+[Orchestrator] ─── done in 13.80s ───
+
+  Grade   : PARTIAL
+  VRTI    : used=False (expect=True) ✗
+  Keywords: 2/2 ['century', 'writer'] ✓
+  Sources : VRTI=0, Wikipedia=3
+  Intent  : type=general  entities=[]  loc=None
+  Time    : 13.80s
+
+  === ANSWER (first 700 chars) ===
+  The 19th century was a pivotal time for Irish literature, marked by the emergence of notable writers who played a significant role in shaping the country's literary landscape. Unfortunately, the provided sources do not include any information from the VRTI-KG / Dictionary of Irish Biography, which is the primary authoritative source for Irish biographical facts. However, based on the available Wikipedia sources, we can identify some of the most notable Irish writers of the 19th century.
+  
+  One of the key figures of the 19th century Irish literary scene was Oscar Wilde [1], a playwright and poet known for his witty epigrams and works such as "The Importance of Being Earnest". Another notable wr
+  … [1451 more chars]
+
+────────────────────────────────────────────────────────────────────────────────
+[12/22]  [TEMPORAL]  Name Irish political figures from 1880 to 1922
+
+[Orchestrator] ─── Query: 'Name Irish political figures from 1880 to 1922' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=temporal, entities=[], year_range=(1880, 1922), location=None, gender=None, occupations=['politician']
+[Agent 2] SPARQLGenerationAgent ▸ generating SPARQL…
+[WARN] Groq API error (attempt 1/3): Error code: 400 - {'error': {'message': 'The model `qwen-qwq-32b` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+  → Comprehensive fallback query (all people with full attributes)
+[Agent 3] KGRetrievalAgent ▸ executing SPARQL…
+  → 10 result(s) from VRTI-KG
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  → 5 Wikipedia chunks
+[Agent 5] SynthesisAgent ▸ generating answer…
+  → answer: 2288 chars
+[Orchestrator] ─── done in 10.88s ───
+
+  Grade   : PASS
+  VRTI    : used=True (expect=True) ✓
+  Keywords: 2/2 ['1880', '1922'] ✓
+  Sources : VRTI=3, Wikipedia=2
+  Intent  : type=temporal  entities=[]  loc=None
+  Time    : 10.88s
+
+  === ANSWER (first 700 chars) ===
+  Between 1880 and 1922, several notable Irish political figures emerged, shaping the country's history and struggle for independence. One such figure is not directly mentioned in the provided sources within the specified time frame, but we can look at the broader context of Irish historical figures and their contributions to the national movement.
+  
+  However, looking at the sources provided, we can see that Henry Hutchinson Stewart [3] is the closest match within the broader Modern 1750-1922 era, although his active period predates the specified range. Born on June 23, 1798, in Wicklow, Ireland, and died on December 3, 1879, in Dublin, Ireland [3], Stewart's life and contributions fall outside 
+  … [1588 more chars]
+
+  SPARQL used: PREFIX crm: <http://erlangen-crm.org/current/> PREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/…
+
+────────────────────────────────────────────────────────────────────────────────
+[13/22]  [OCCUPATION]  Who were the great Irish poets and playwrights?
+
+[Orchestrator] ─── Query: 'Who were the great Irish poets and playwrights?' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=general, entities=[], year_range=None, location=None, gender=None, occupations=['poet', 'writer']
+[Agent 2] SPARQLGenerationAgent ▸ generating SPARQL…
+[WARN] Groq API error (attempt 1/3): Error code: 400 - {'error': {'message': 'The model `qwen-qwq-32b` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+  → Comprehensive fallback query (all people with full attributes)
+[Agent 3] KGRetrievalAgent ▸ executing SPARQL…
+  → 10 result(s) from VRTI-KG
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  → 5 Wikipedia chunks
+[Orchestrator] Dropping 10 VRTI results (general/event query)
+[Agent 5] SynthesisAgent ▸ generating answer…
+  → answer: 2076 chars
+[Orchestrator] ─── done in 6.04s ───
+
+  Grade   : PARTIAL
+  VRTI    : used=False (expect=True) ✗
+  Keywords: 2/2 ['poet', 'playwright'] ✓
+  Sources : VRTI=0, Wikipedia=4
+  Intent  : type=general  entities=[]  loc=None
+  Time    : 6.04s
+
+  === ANSWER (first 700 chars) ===
+  Unfortunately, the provided sources do not include any information from the VRTI-KG / Dictionary of Irish Biography, which is the primary authoritative source for Irish biographical facts. The sources listed are Wikipedia sources, which can be used for supplementary narrative context but not as the primary source of biographical information.
+  
+  Given the lack of VRTI-KG / Dictionary of Irish Biography sources, it is not possible to provide a comprehensive answer to the question about great Irish poets and playwrights. However, I can suggest that Ireland has a rich literary history, with many notable poets and playwrights who have made significant contributions to the country's cultural heritag
+  … [1376 more chars]
+
+────────────────────────────────────────────────────────────────────────────────
+[14/22]  [OCCUPATION]  Famous Irish revolutionaries
+
+[Orchestrator] ─── Query: 'Famous Irish revolutionaries' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=general, entities=[], year_range=None, location=None, gender=None, occupations=[]
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  → 5 Wikipedia chunks
+[Agent 5] SynthesisAgent ▸ generating answer…
+  → answer: 2741 chars
+[Orchestrator] ─── done in 17.51s ───
+
+  Grade   : PARTIAL
+  VRTI    : used=False (expect=True) ✗
+  Keywords: 2/2 ['revolution', 'republic'] ✓
+  Sources : VRTI=0, Wikipedia=5
+  Intent  : type=general  entities=[]  loc=None
+  Time    : 17.51s
+
+  === ANSWER (first 700 chars) ===
+  Unfortunately, the provided sources do not contain a specific entry from the Dictionary of Irish Biography (DIB) that can be used to identify a particular famous Irish revolutionary. However, based on the context and the information available, it is possible to discuss some of the key figures associated with Irish revolutionary movements.
+  
+  One of the most notable Irish revolutionaries is Patrick Pearse [1], a teacher, barrister, and writer who played a significant role in the Easter Rising of 1916. Born on November 10, 1879, in Dublin, Ireland [2], Pearse was a key figure in the Irish independence movement. He was the director of the Gaelic League and editor of its newspaper, An Claidheamh S
+  … [2041 more chars]
+
+────────────────────────────────────────────────────────────────────────────────
+[15/22]  [REVERSE-born]  Who was born in Cork?
+
+[Orchestrator] ─── Query: 'Who was born in Cork?' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=reverse_birth, entities=[], year_range=None, location=cork, gender=None, occupations=[]
+[Agent 3] reverse_birth: 'cork' → aliases=['cork']
+  → VRTI: 10 results
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q744703: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q744703&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q7527367: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q7527367&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q6219161: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q6219161&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q1649669: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q1649669&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q30604184: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q30604184&format=json&props=claims%7Cdescriptions&languages=en
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  → 5 Wikipedia chunks
+[Agent 5] SynthesisAgent ▸ generating answer…
+  → answer: 1962 chars
+[Orchestrator] ─── done in 9.15s ───
+
+  Grade   : PASS
+  VRTI    : used=True (expect=True) ✓
+  Keywords: 1/1 ['Cork'] ✓
+  Sources : VRTI=3, Wikipedia=2
+  Intent  : type=reverse_birth  entities=[]  loc=cork
+  Time    : 9.15s
+
+  === ANSWER (first 700 chars) ===
+  Michael Ahern and Patrick Ahern, two notable Irish hurlers, and Mary Aikenhead, a Catholic institute and hospital founder, were all born in Cork, Ireland [1, 2, 3]. Michael Ahern, born on June 22, 1905, was a prominent hurler who lived a relatively short life, passing away on December 29, 1946, at the age of 41 [1]. Patrick Ahern, on the other hand, was born on October 21, 1900, and lived a longer life, dying on October 2, 1971, at the age of 71 [2]. Mary Aikenhead, born on January 19, 1787, was a philanthropist, nun, and religious sister who dedicated her life to founding Catholic institutes and hospitals, and she passed away on July 22, 1858 [3].
+  
+  All three individuals have made significan
+  … [1262 more chars]
+
+  SPARQL used: PREFIX crm: <http://erlangen-crm.org/current/> PREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/…
+
+────────────────────────────────────────────────────────────────────────────────
+[16/22]  [REVERSE-lived]  Famous people from Dublin
+
+[Orchestrator] ─── Query: 'Famous people from Dublin' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=lived_in, entities=[], year_range=None, location=dublin, gender=None, occupations=[]
+[Agent 3] Lived-in query: 'dublin' → aliases=['dublin']
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q930203: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q930203&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q84424454: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q84424454&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q1119745: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q1119745&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q43285153: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q43285153&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q84424457: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q84424457&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q6128416: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q6128416&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q454169: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q454169&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q55637818: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q55637818&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q6218529: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q6218529&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q3364640: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q3364640&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q5717228: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q5717228&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q529262: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q529262&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q75856200: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q75856200&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q7323680: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q7323680&format=json&props=claims%7Cdescriptions&languages=en
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  → 5 Wikipedia chunks
+[Agent 5] SynthesisAgent ▸ generating answer…
+  → answer: 2335 chars
+[Orchestrator] ─── done in 9.56s ───
+
+  Grade   : PASS
+  VRTI    : used=True (expect=True) ✓
+  Keywords: 1/1 ['Dublin'] ✓
+  Sources : VRTI=3, Wikipedia=2
+  Intent  : type=lived_in  entities=[]  loc=dublin
+  Time    : 9.56s
+
+  === ANSWER (first 700 chars) ===
+  Dublin, the capital city of Ireland, has been the birthplace of numerous notable individuals who have made significant contributions to various fields. Among them are William Augustus Adam, Michael Adams, and Robert Adams, who are listed in the Dictionary of Irish Biography [1, 2, 3]. 
+  
+  William Augustus Adam, born on 27 May 1865 in Dublin, Ireland [1], was an Irish historical figure who lived until 18 October 1940. He died in Brabourne, England, at the age of 75 [1]. Adam's active period spanned from 1865 to 1940, and he is categorized as a figure from the Modern Post 1922 era [1]. Unfortunately, the sources do not specify his key role, occupation, or major achievements.
+  
+  Another notable ind
+  … [1635 more chars]
+
+  SPARQL used: PREFIX crm: <http://erlangen-crm.org/current/> PREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/…
+
+────────────────────────────────────────────────────────────────────────────────
+[17/22]  [GENDER]  Name famous Irish women from history
+
+[Orchestrator] ─── Query: 'Name famous Irish women from history' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=general, entities=[], year_range=None, location=None, gender=female, occupations=[]
+[Agent 3] Gender query: 'female', century=None
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q13570086: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q13570086&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q5248161: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q5248161&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q1773537: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q1773537&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q63307721: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q63307721&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q238070: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q238070&format=json&props=claims%7Cdescriptions&languages=en
+[WARN] Wikidata bio fetch failed for http://www.wikidata.org/entity/Q21998338: 429 Client Error: Too Many Requests for url: https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q21998338&format=json&props=claims%7Cdescriptions&languages=en
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  → 5 Wikipedia chunks
+[Orchestrator] Dropping 10 VRTI results (general/event query)
+[Agent 5] SynthesisAgent ▸ generating answer…
+[WARN] Groq API error (attempt 1/3): Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98300, Requested 2148. Please try again in 6m27.071999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[WARN] Groq API error (attempt 2/3): Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98298, Requested 2225. Please try again in 7m31.872s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[WARN] Groq API error (attempt 3/3): Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98294, Requested 2148. Please try again in 6m21.888s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+  → answer: 435 chars
+[Orchestrator] ─── done in 6.98s ───
+
+  Grade   : FAIL
+  VRTI    : used=False (expect=True) ✗
+  Keywords: 0/2 [] ✗
+  Sources : VRTI=0, Wikipedia=5
+  Intent  : type=general  entities=[]  loc=None
+  Time    : 6.98s
+
+  === ANSWER (first 700 chars) ===
+  Error generating response: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98294, Requested 2148. Please try again in 6m21.888s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+
+────────────────────────────────────────────────────────────────────────────────
+[18/22]  [EVENT]  What was the Easter Rising of 1916?
+
+[Orchestrator] ─── Query: 'What was the Easter Rising of 1916?' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=general, entities=[], year_range=None, location=None, gender=None, occupations=[]
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  → 5 Wikipedia chunks
+[Agent 5] SynthesisAgent ▸ generating answer…
+[WARN] Groq API error (attempt 1/3): Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98293, Requested 2253. Please try again in 7m51.744s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[WARN] Groq API error (attempt 2/3): Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98292, Requested 2255. Please try again in 7m52.608s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[WARN] Groq API error (attempt 3/3): Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98288, Requested 2255. Please try again in 7m49.152s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+  → answer: 435 chars
+[Orchestrator] ─── done in 5.43s ───
+
+  Grade   : PARTIAL
+  VRTI    : used=False (expect=False) ✓
+  Keywords: 0/3 [] ✗
+  Sources : VRTI=0, Wikipedia=4
+  Intent  : type=general  entities=[]  loc=None
+  Time    : 5.43s
+
+  === ANSWER (first 700 chars) ===
+  Error generating response: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98288, Requested 2255. Please try again in 7m49.152s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+
+────────────────────────────────────────────────────────────────────────────────
+[19/22]  [EVENT]  Explain the Great Famine in Ireland
+
+[Orchestrator] ─── Query: 'Explain the Great Famine in Ireland' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=general, entities=[], year_range=None, location=None, gender=None, occupations=[]
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  → 5 Wikipedia chunks
+[Agent 5] SynthesisAgent ▸ generating answer…
+[WARN] Groq API error (attempt 1/3): Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98288, Requested 2364. Please try again in 9m23.328s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[WARN] Groq API error (attempt 2/3): Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98286, Requested 2362. Please try again in 9m19.872s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[WARN] Groq API error (attempt 3/3): Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98282, Requested 2287. Please try again in 8m11.616s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+  → answer: 435 chars
+[Orchestrator] ─── done in 5.14s ───
+
+  Grade   : PARTIAL
+  VRTI    : used=False (expect=False) ✓
+  Keywords: 0/3 [] ✗
+  Sources : VRTI=0, Wikipedia=5
+  Intent  : type=general  entities=[]  loc=None
+  Time    : 5.14s
+
+  === ANSWER (first 700 chars) ===
+  Error generating response: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98282, Requested 2287. Please try again in 8m11.616s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+
+────────────────────────────────────────────────────────────────────────────────
+[20/22]  [EVENT]  What was the Celtic Tiger economy?
+
+[Orchestrator] ─── Query: 'What was the Celtic Tiger economy?' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=general, entities=[], year_range=None, location=None, gender=None, occupations=[]
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  → 5 Wikipedia chunks
+[Agent 5] SynthesisAgent ▸ generating answer…
+[WARN] Groq API error (attempt 1/3): Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98282, Requested 2569. Please try again in 12m15.264s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[WARN] Groq API error (attempt 2/3): Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98280, Requested 2569. Please try again in 12m13.536s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[WARN] Groq API error (attempt 3/3): Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98276, Requested 2492. Please try again in 11m3.552s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+  → answer: 435 chars
+[Orchestrator] ─── done in 5.27s ───
+
+  Grade   : PARTIAL
+  VRTI    : used=False (expect=False) ✓
+  Keywords: 0/3 [] ✗
+  Sources : VRTI=0, Wikipedia=3
+  Intent  : type=general  entities=[]  loc=None
+  Time    : 5.27s
+
+  === ANSWER (first 700 chars) ===
+  Error generating response: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98276, Requested 2492. Please try again in 11m3.552s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+
+────────────────────────────────────────────────────────────────────────────────
+[21/22]  [EVENT+PERSON]  What was Michael Collins' role in the War of Independence?
+
+[Orchestrator] ─── Query: 'What was Michael Collins' role in the War of Independence?' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  [QueryAnalysisAgent] Event+person query detected — entities: ['Michael Collins']
+  → type=general, entities=['Michael Collins'], year_range=None, location=None, gender=None, occupations=[]
+[Agent 2+3] DirectNameSearch ▸ named person fast-path…
+  [DirectNameSearch] surname 'Collins' → 1 result(s)
+  → 1 result(s) from VRTI-KG (name search)
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  [Agent 4] person query → wiki_query='Michael Collins Ireland'
+  → 5 Wikipedia chunks
+[Orchestrator] Relevance gate: kept 1 of original results
+[Agent 5] SynthesisAgent ▸ generating answer…
+[WARN] Groq API error (attempt 1/3): Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98276, Requested 2130. Please try again in 5m50.784s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[WARN] Groq API error (attempt 2/3): Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98274, Requested 2130. Please try again in 5m49.056s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[WARN] Groq API error (attempt 3/3): Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98270, Requested 2132. Please try again in 5m47.328s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+  → answer: 435 chars
+[Orchestrator] ─── done in 5.13s ───
+
+  Grade   : PARTIAL
+  VRTI    : used=True (expect=True) ✓
+  Keywords: 0/2 [] ✗
+  Sources : VRTI=1, Wikipedia=3
+  Intent  : type=general  entities=['Michael Collins']  loc=None
+  Time    : 5.13s
+
+  === ANSWER (first 700 chars) ===
+  Error generating response: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98270, Requested 2132. Please try again in 5m47.328s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+
+  SPARQL used: PREFIX crm: <http://erlangen-crm.org/current/> PREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/…
+
+────────────────────────────────────────────────────────────────────────────────
+[22/22]  [PLACE]  Tell me about the history of Dublin
+
+[Orchestrator] ─── Query: 'Tell me about the history of Dublin' ───
+[Agent 1] QueryAnalysisAgent ▸ analysing intent…
+  → type=general, entities=[], year_range=None, location=None, gender=None, occupations=[]
+[Agent 4] WikipediaRetrievalAgent ▸ hybrid search…
+  → 5 Wikipedia chunks
+[Agent 5] SynthesisAgent ▸ generating answer…
+  → answer: 1473 chars
+[Orchestrator] ─── done in 1.62s ───
+
+  Grade   : PASS
+  VRTI    : used=False (expect=False) ✓
+  Keywords: 1/2 ['Dublin'] ✓
+  Sources : VRTI=0, Wikipedia=5
+  Intent  : type=general  entities=[]  loc=None
+  Time    : 1.62s
+
+  === ANSWER (first 700 chars) ===
+  The question posed is about the history of Dublin, but the provided sources do not directly relate to the history of Dublin. Instead, they appear to focus on Galway, with references to books and essays about the history of Galway [1], [2], [3], [4], and a specific study on scribes of Irish manuscripts in Galway [5]. 
+  
+  Given the sources do not provide information on Dublin, it's challenging to construct a detailed answer about the history of Dublin based on the provided references. The sources do not specify any key events, dates, or figures directly related to Dublin's history.
+  
+  To provide a meaningful response, it would be necessary to consult sources that directly address the history of Du
+  … [773 more chars]
+
+================================================================================
+RESULTS SUMMARY
+================================================================================
+  PASS    :  14/22  ██████████████
+  PARTIAL :   7/22  ███████
+  FAIL    :   1/22  █
+  ERROR   :   0/22  
+
+FAILED / PARTIAL:
+  [PARTIAL] [TEMPORAL] Who were the most notable Irish writers of the 19th century?
+    VRTI:✗ (got False expect True)  Keywords:✓
+  [PARTIAL] [OCCUPATION] Who were the great Irish poets and playwrights?
+    VRTI:✗ (got False expect True)  Keywords:✓
+  [PARTIAL] [OCCUPATION] Famous Irish revolutionaries
+    VRTI:✗ (got False expect True)  Keywords:✓
+  [FAIL] [GENDER] Name famous Irish women from history
+    VRTI:✗ (got False expect True)  Keywords:✗ 0/2 []
+  [PARTIAL] [EVENT] What was the Easter Rising of 1916?
+    VRTI:✓  Keywords:✗ 0/3 []
+  [PARTIAL] [EVENT] Explain the Great Famine in Ireland
+    VRTI:✓  Keywords:✗ 0/3 []
+  [PARTIAL] [EVENT] What was the Celtic Tiger economy?
+    VRTI:✓  Keywords:✗ 0/3 []
+  [PARTIAL] [EVENT+PERSON] What was Michael Collins' role in the War of Independence?
+    VRTI:✓  Keywords:✗ 0/2 []
+
+Full results → /Users/hirthickraj/Projects/graphwiz-ireland/test_results.json
+Share test_results.json to diagnose failures.
+

@@ -1,0 +1,716 @@
+{
+  "timestamp": "2026-05-10T16:46:16.081391",
+  "summary": {
+    "PASS": 14,
+    "PARTIAL": 7,
+    "FAIL": 1,
+    "ERROR": 0
+  },
+  "results": [
+    {
+      "idx": 1,
+      "category": "BIO-person",
+      "question": "Who was Michael Collins?",
+      "grade": "PASS",
+      "vrti_used": true,
+      "expect_vrti": true,
+      "vrti_ok": true,
+      "vrti_src_count": 1,
+      "wiki_src_count": 3,
+      "kw_found": 3,
+      "kw_total": 3,
+      "kw_list": [
+        "Collins",
+        "independence",
+        "Cork"
+      ],
+      "kw_ok": true,
+      "intent": {
+        "type": "person",
+        "year_range": null,
+        "occupation_keywords": [],
+        "entity_names": [
+          "Michael Collins"
+        ],
+        "era_keywords": [],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "Michael Collins was a pivotal figure in Irish history, a revolutionary and politician who played a leading role in the country's struggle for independence against the United Kingdom [1]. Born on 16 October 1890, in Cork, Ireland, Collins was a key figure in the early-20th century Irish independence movement [1]. He is best known for his occupation as a politician, military officer, and statesperson, with a career that spanned from 1890 to 1922 [1]. Collins' life was marked by his active participation in the Irish Republican Army (IRA) and his subsequent roles in the government of the self-declared Irish Republic, including Minister for Home Affairs and Minister for Finance [3].\n\nCollins' significance in Irish history cannot be overstated, as he was a driving force behind the country's push for independence [1]. As Director of Intelligence of the IRA, he was instrumental in organizing the military campaign against British rule [3]. His leadership skills and strategic thinking earned him the respect and admiration of his peers, and he became a unifying figure in the Irish independence movement [3]. Collins' achievements include his role as Chairman of the Provisional Government of the Irish Free State from January 1922 and commander-in-chief of the National Army from July until his death in August 1922 [1].\n\nTragically, Collins' life was cut short when he was killed in an ambush on 22 August 1922, at the age of 32, in Cork, Ireland [1]. His death was a significant blow to the Irish independence movement, but his legacy endured, and he remains one of the most important figures in Irish history [2]. Collins' story has been immortalized in film, including the 1996 biographical historical drama \"Michael Collins,\" directed by Neil Jordan and starring Liam Neeson [2]. \n\nThe Dictionary of Irish Biography provides a comprehensive account of Collins' life, highlighting his key roles and achievements [1]. According to the VRTI-KG, Collins' full biographical record is available, providing further insight into his life and legacy [1]. \n\nFull biographical record available in the VRTI Knowledge Graph: https://kg.virtualtreasury.ie/person/Collins_Michael_c20/v1b7mx8",
+      "sparql_query": "PREFIX crm: <http://erlangen-crm.org/current/>\nPREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n\nSELECT ?person ?fullName ?gender ?era ?century\n       ?birthYear ?deathYear ?floruitLower ?floruitUpper\n       ?wikidata ?dib\n       (GROUP_CONCAT(DISTINCT ?birthPlace; separator=\", \") AS ?birthPlaces)\n       (GROUP_CONCAT(DISTINCT ?deathPlace; separator=\", \") AS ?deathPlaces)\nFROM <https://kg.virtualtreasury.ie/graph/DIB-v1>\nFROM <https://kg.virtualtreasury.ie/graph/present-day-places-v1>\nWHERE {\n    ?person a crm:E21_Person ;\n            crm:P1_is_identified_by ?nameResource .\n    ?nameResource crm:P2_has_type vrti:Name ;\n                  rdfs:label ?fullName .\n\n    OPTIONAL { ?person crm:P2_has_type ?gender }\n    OPTIONAL { ?person vrti:VRTI_ERA ?era }\n    OPTIONAL { ?person vrti:century  ?century }\n    OPTIONAL { ?person owl:sameAs ?wikidata }\n    OPTIONAL { ?person crm:P71i_is_listed_in ?dib }\n\n    OPTIONAL {\n        ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person .\n        OPTIONAL {\n            ?birthEvent crm:P4_has_time-span ?birthSpan .\n            ?birthSpan crm:P82b_end_of_the_end ?birthYear .\n        }\n        OPTIONAL {\n            ?birthEvent crm:P7_took_place_at ?birthPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?birthPlaceRes rdfs:label ?birthPlace .\n                FILTER(LANG(?birthPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?deathEvent a crm:E69_Death ;\n                    crm:P93_took_out_of_existence ?person .\n        OPTIONAL {\n            ?deathEvent crm:P4_has_time-span ?deathSpan .\n            ?deathSpan crm:P82b_end_of_the_end ?deathYear .\n        }\n        OPTIONAL {\n            ?deathEvent crm:P7_took_place_at ?deathPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?deathPlaceRes rdfs:label ?deathPlace .\n                FILTER(LANG(?deathPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?floruitEvent crm:P2_has_type vrti:Floruit ;\n                      crm:P4_has_time-span ?floruitSpan ;\n                      (crm:P12_occurred_in_the_presence_of | crm:P11_had_participant) ?person .\n        ?floruitSpan crm:P81a_end_of_the_begin ?floruitLower ;\n                     crm:P82b_end_of_the_end   ?floruitUpper .\n    }\n    \n    FILTER(CONTAINS(LCASE(?fullName), \"collins\"))\n}\nGROUP BY ?person ?fullName ?gender ?era ?century\n         ?birthYear ?deathYear ?floruitLower ?floruitUpper\n         ?wikidata ?dib\nORDER BY (IF(BOUND(?wikidata), 0, 1)) (IF(BOUND(?dib), 0, 1)) ?fullName\nLIMIT 10",
+      "elapsed": 5.11
+    },
+    {
+      "idx": 2,
+      "category": "BIO-person",
+      "question": "Tell me about Daniel O'Connell",
+      "grade": "PASS",
+      "vrti_used": true,
+      "expect_vrti": true,
+      "vrti_ok": true,
+      "vrti_src_count": 2,
+      "wiki_src_count": 1,
+      "kw_found": 3,
+      "kw_total": 3,
+      "kw_list": [
+        "O'Connell",
+        "Catholic",
+        "emancipation"
+      ],
+      "kw_ok": true,
+      "intent": {
+        "type": "person",
+        "year_range": null,
+        "occupation_keywords": [],
+        "entity_names": [
+          "Daniel O'Connell"
+        ],
+        "era_keywords": [],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "Daniel O'Connell was a renowned Irish political leader, barrister, and writer, who played a pivotal role in shaping the country's history during the 19th century [1]. Born on August 6, 1775, in Ireland, Kerry [1], O'Connell is widely regarded as one of the most influential figures in Irish history, known for his tireless advocacy for Catholic emancipation and his commitment to non-violent resistance. As a politician, he was a key figure in the struggle for Irish rights, and his legacy continues to be felt to this day.\n\nAccording to the Dictionary of Irish Biography, O'Connell lived a long and active life, spanning from 1775 to 1847, and was occupied as a politician, barrister, and writer [1]. He died on August 15, 1847, in Genoa, Italy [1]. O'Connell's active period, which lasted from 1775 to 1847, was marked by significant achievements, including his leadership of the Catholic Association and his role in the passage of the Catholic Relief Act of 1829 [1]. As a writer, O'Connell was a prolific contributor to various publications, and his writings continue to be studied by historians and scholars today.\n\nO'Connell's historical significance cannot be overstated, as he was a key figure in the struggle for Irish rights and self-governance [1]. His commitment to non-violent resistance and his advocacy for Catholic emancipation inspired a generation of Irish leaders, and his legacy continues to be felt in modern Irish politics. While there may be other individuals with similar names, such as Daniel O'Connell's contemporary, Daniel Charles O'Connell [2], who was a French General and British Colonel, it is essential to distinguish between these individuals and focus on the specific achievements and contributions of Daniel O'Connell [1].\n\nIn terms of his key achievements, O'Connell was a skilled orator and politician, who used his talents to advocate for Irish rights and self-governance [1]. His leadership of the Catholic Association and his role in the passage of the Catholic Relief Act of 1829 were significant milestones in the struggle for Irish rights [1]. O'Connell's commitment to non-violent resistance and his advocacy for Catholic emancipation inspired a generation of Irish leaders, and his legacy continues to be felt in modern Irish politics.\n\nFull biographical record available in the VRTI Knowledge Graph: https://kg.virtualtreasury.ie/person/OConnell_Daniel_c19/v15s2cq",
+      "sparql_query": "PREFIX crm: <http://erlangen-crm.org/current/>\nPREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n\nSELECT ?person ?fullName ?gender ?era ?century\n       ?birthYear ?deathYear ?floruitLower ?floruitUpper\n       ?wikidata ?dib\n       (GROUP_CONCAT(DISTINCT ?birthPlace; separator=\", \") AS ?birthPlaces)\n       (GROUP_CONCAT(DISTINCT ?deathPlace; separator=\", \") AS ?deathPlaces)\nFROM <https://kg.virtualtreasury.ie/graph/DIB-v1>\nFROM <https://kg.virtualtreasury.ie/graph/present-day-places-v1>\nWHERE {\n    ?person a crm:E21_Person ;\n            crm:P1_is_identified_by ?nameResource .\n    ?nameResource crm:P2_has_type vrti:Name ;\n                  rdfs:label ?fullName .\n\n    OPTIONAL { ?person crm:P2_has_type ?gender }\n    OPTIONAL { ?person vrti:VRTI_ERA ?era }\n    OPTIONAL { ?person vrti:century  ?century }\n    OPTIONAL { ?person owl:sameAs ?wikidata }\n    OPTIONAL { ?person crm:P71i_is_listed_in ?dib }\n\n    OPTIONAL {\n        ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person .\n        OPTIONAL {\n            ?birthEvent crm:P4_has_time-span ?birthSpan .\n            ?birthSpan crm:P82b_end_of_the_end ?birthYear .\n        }\n        OPTIONAL {\n            ?birthEvent crm:P7_took_place_at ?birthPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?birthPlaceRes rdfs:label ?birthPlace .\n                FILTER(LANG(?birthPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?deathEvent a crm:E69_Death ;\n                    crm:P93_took_out_of_existence ?person .\n        OPTIONAL {\n            ?deathEvent crm:P4_has_time-span ?deathSpan .\n            ?deathSpan crm:P82b_end_of_the_end ?deathYear .\n        }\n        OPTIONAL {\n            ?deathEvent crm:P7_took_place_at ?deathPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?deathPlaceRes rdfs:label ?deathPlace .\n                FILTER(LANG(?deathPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?floruitEvent crm:P2_has_type vrti:Floruit ;\n                      crm:P4_has_time-span ?floruitSpan ;\n                      (crm:P12_occurred_in_the_presence_of | crm:P11_had_participant) ?person .\n        ?floruitSpan crm:P81a_end_of_the_begin ?floruitLower ;\n                     crm:P82b_end_of_the_end   ?floruitUpper .\n    }\n    \n    FILTER(CONTAINS(LCASE(?fullName), \"o'connell\"))\n}\nGROUP BY ?person ?fullName ?gender ?era ?century\n         ?birthYear ?deathYear ?floruitLower ?floruitUpper\n         ?wikidata ?dib\nORDER BY (IF(BOUND(?wikidata), 0, 1)) (IF(BOUND(?dib), 0, 1)) ?fullName\nLIMIT 10",
+      "elapsed": 6.24
+    },
+    {
+      "idx": 3,
+      "category": "BIO-person",
+      "question": "Who was Grace O'Malley?",
+      "grade": "PASS",
+      "vrti_used": true,
+      "expect_vrti": true,
+      "vrti_ok": true,
+      "vrti_src_count": 4,
+      "wiki_src_count": 1,
+      "kw_found": 2,
+      "kw_total": 3,
+      "kw_list": [
+        "O'Malley",
+        "pirate"
+      ],
+      "kw_ok": true,
+      "intent": {
+        "type": "person",
+        "year_range": null,
+        "occupation_keywords": [],
+        "entity_names": [
+          "Grace O'Malley"
+        ],
+        "era_keywords": [],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "Grace O'Malley, also known as Gr\u00e1inne N\u00ed Mh\u00e1ille, was a renowned Irish pirate queen, sailor, and clan leader who played a significant role in Irish history, particularly during the 16th century [3]. She is considered one of the most famous female pirates in history and a symbol of Irish resistance against English rule. Born on December 31, 1530, and died on December 31, 1603, O'Malley was a member of the powerful O'Malley clan in western Ireland [3]. As a skilled sailor and leader, she commanded a fleet of ships and was known for her bravery, intelligence, and strategic thinking.\n\nAccording to the Dictionary of Irish Biography, O'Malley's life spanned from 1530 to 1603, and she was active during a time of great turmoil in Ireland, with the English seeking to exert control over the island [3]. Her key achievements include her ability to maintain control over her clan's territories and her successful raids on English ships, which earned her a reputation as a formidable pirate queen [3]. O'Malley's historical significance extends beyond her pirating activities, as she also played a role in Irish politics and was a thorn in the side of the English authorities, who saw her as a threat to their power [3].\n\nThe Dictionary of Irish Biography provides a detailed account of O'Malley's life, including her birth, death, and active period, which spanned from 1530 to 1603 [3]. While other sources, such as Wikipedia, provide additional narrative context and background information on O'Malley's life and legacy, the Dictionary of Irish Biography remains the primary source for biographical facts [5]. O'Malley's legacy has endured for centuries, inspiring numerous literary and artistic works, including plays, novels, and films [5]. Her story has captivated audiences around the world, and she remains one of the most fascinating and enigmatic figures in Irish history.\n\nFull biographical record available in the VRTI Knowledge Graph: https://kg.virtualtreasury.ie/person/OMalley_Gr\u00e1inne_c17/v14mkj7.",
+      "sparql_query": "PREFIX crm: <http://erlangen-crm.org/current/>\nPREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n\nSELECT ?person ?fullName ?gender ?era ?century\n       ?birthYear ?deathYear ?floruitLower ?floruitUpper\n       ?wikidata ?dib\n       (GROUP_CONCAT(DISTINCT ?birthPlace; separator=\", \") AS ?birthPlaces)\n       (GROUP_CONCAT(DISTINCT ?deathPlace; separator=\", \") AS ?deathPlaces)\nFROM <https://kg.virtualtreasury.ie/graph/DIB-v1>\nFROM <https://kg.virtualtreasury.ie/graph/present-day-places-v1>\nWHERE {\n    ?person a crm:E21_Person ;\n            crm:P1_is_identified_by ?nameResource .\n    ?nameResource crm:P2_has_type vrti:Name ;\n                  rdfs:label ?fullName .\n\n    OPTIONAL { ?person crm:P2_has_type ?gender }\n    OPTIONAL { ?person vrti:VRTI_ERA ?era }\n    OPTIONAL { ?person vrti:century  ?century }\n    OPTIONAL { ?person owl:sameAs ?wikidata }\n    OPTIONAL { ?person crm:P71i_is_listed_in ?dib }\n\n    OPTIONAL {\n        ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person .\n        OPTIONAL {\n            ?birthEvent crm:P4_has_time-span ?birthSpan .\n            ?birthSpan crm:P82b_end_of_the_end ?birthYear .\n        }\n        OPTIONAL {\n            ?birthEvent crm:P7_took_place_at ?birthPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?birthPlaceRes rdfs:label ?birthPlace .\n                FILTER(LANG(?birthPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?deathEvent a crm:E69_Death ;\n                    crm:P93_took_out_of_existence ?person .\n        OPTIONAL {\n            ?deathEvent crm:P4_has_time-span ?deathSpan .\n            ?deathSpan crm:P82b_end_of_the_end ?deathYear .\n        }\n        OPTIONAL {\n            ?deathEvent crm:P7_took_place_at ?deathPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?deathPlaceRes rdfs:label ?deathPlace .\n                FILTER(LANG(?deathPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?floruitEvent crm:P2_has_type vrti:Floruit ;\n                      crm:P4_has_time-span ?floruitSpan ;\n                      (crm:P12_occurred_in_the_presence_of | crm:P11_had_participant) ?person .\n        ?floruitSpan crm:P81a_end_of_the_begin ?floruitLower ;\n                     crm:P82b_end_of_the_end   ?floruitUpper .\n    }\n    \n    FILTER(CONTAINS(LCASE(?fullName), \"o'malley\"))\n}\nGROUP BY ?person ?fullName ?gender ?era ?century\n         ?birthYear ?deathYear ?floruitLower ?floruitUpper\n         ?wikidata ?dib\nORDER BY (IF(BOUND(?wikidata), 0, 1)) (IF(BOUND(?dib), 0, 1)) ?fullName\nLIMIT 10",
+      "elapsed": 5.12
+    },
+    {
+      "idx": 4,
+      "category": "BIO-person",
+      "question": "Who was W.B. Yeats?",
+      "grade": "PASS",
+      "vrti_used": true,
+      "expect_vrti": true,
+      "vrti_ok": true,
+      "vrti_src_count": 4,
+      "wiki_src_count": 1,
+      "kw_found": 2,
+      "kw_total": 3,
+      "kw_list": [
+        "Yeats",
+        "poet"
+      ],
+      "kw_ok": true,
+      "intent": {
+        "type": "person",
+        "year_range": null,
+        "occupation_keywords": [],
+        "entity_names": [
+          "W.B. Yeats"
+        ],
+        "era_keywords": [],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "W.B. Yeats was a renowned Irish poet, playwright, and politician who played a significant role in the Irish literary revival of the late 19th and early 20th centuries. Unfortunately, the provided sources do not contain direct information about W.B. Yeats, as they focus on other individuals with the same surname. However, based on general knowledge, W.B. Yeats is widely regarded as one of the most important figures in 20th-century literature, and his work had a profound impact on modern poetry and theatre.\n\nSince the provided sources [1, 2, 3, 4] are from the Dictionary of Irish Biography and focus on different individuals (Anne Butler Yeats, Bertha Georgie Yeats, Elizabeth Corbet Yeats, and Gr\u00e1inne Yeats), they do not offer any information about W.B. Yeats. Source [5] provides some context about Yeats' acceptance lecture at the Royal Academy of Sweden and his views on Irish nationalism and cultural independence, but it does not contain specific biographical information about W.B. Yeats.\n\nGiven the lack of direct information about W.B. Yeats in the provided sources, it is not possible to include key biographical facts such as his full name, birth and death dates and places, occupations, and key achievements. However, it is worth noting that W.B. Yeats was a prominent figure in Irish literature and politics, and his work continues to be widely studied and admired today.\n\nAs the sources do not specify any information about W.B. Yeats, it is not possible to provide a more detailed answer. However, it is clear that W.B. Yeats was a highly influential and important figure in Irish literature and culture. \n\nFull biographical records for the mentioned individuals are available in the VRTI Knowledge Graph: \n- Anne Butler Yeats: https://kg.virtualtreasury.ie/person/Yeats_Anne-Butler_c21/v186yvg\n- Bertha Georgie Yeats: https://kg.virtualtreasury.ie/person/Yeats_Bertha-Georgie_c20/v1mg3d8\n- Elizabeth Corbet Yeats: https://kg.virtualtreasury.ie/person/Yeats_Elizabeth-Corbet_c20/v1t5vq7\n- Gr\u00e1inne Yeats: https://kg.virtualtreasury.ie/person/Yeats_Gr\u00e1inne_c21/v1dt1x8",
+      "sparql_query": "PREFIX crm: <http://erlangen-crm.org/current/>\nPREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n\nSELECT ?person ?fullName ?gender ?era ?century\n       ?birthYear ?deathYear ?floruitLower ?floruitUpper\n       ?wikidata ?dib\n       (GROUP_CONCAT(DISTINCT ?birthPlace; separator=\", \") AS ?birthPlaces)\n       (GROUP_CONCAT(DISTINCT ?deathPlace; separator=\", \") AS ?deathPlaces)\nFROM <https://kg.virtualtreasury.ie/graph/DIB-v1>\nFROM <https://kg.virtualtreasury.ie/graph/present-day-places-v1>\nWHERE {\n    ?person a crm:E21_Person ;\n            crm:P1_is_identified_by ?nameResource .\n    ?nameResource crm:P2_has_type vrti:Name ;\n                  rdfs:label ?fullName .\n\n    OPTIONAL { ?person crm:P2_has_type ?gender }\n    OPTIONAL { ?person vrti:VRTI_ERA ?era }\n    OPTIONAL { ?person vrti:century  ?century }\n    OPTIONAL { ?person owl:sameAs ?wikidata }\n    OPTIONAL { ?person crm:P71i_is_listed_in ?dib }\n\n    OPTIONAL {\n        ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person .\n        OPTIONAL {\n            ?birthEvent crm:P4_has_time-span ?birthSpan .\n            ?birthSpan crm:P82b_end_of_the_end ?birthYear .\n        }\n        OPTIONAL {\n            ?birthEvent crm:P7_took_place_at ?birthPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?birthPlaceRes rdfs:label ?birthPlace .\n                FILTER(LANG(?birthPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?deathEvent a crm:E69_Death ;\n                    crm:P93_took_out_of_existence ?person .\n        OPTIONAL {\n            ?deathEvent crm:P4_has_time-span ?deathSpan .\n            ?deathSpan crm:P82b_end_of_the_end ?deathYear .\n        }\n        OPTIONAL {\n            ?deathEvent crm:P7_took_place_at ?deathPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?deathPlaceRes rdfs:label ?deathPlace .\n                FILTER(LANG(?deathPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?floruitEvent crm:P2_has_type vrti:Floruit ;\n                      crm:P4_has_time-span ?floruitSpan ;\n                      (crm:P12_occurred_in_the_presence_of | crm:P11_had_participant) ?person .\n        ?floruitSpan crm:P81a_end_of_the_begin ?floruitLower ;\n                     crm:P82b_end_of_the_end   ?floruitUpper .\n    }\n    \n    FILTER(CONTAINS(LCASE(?fullName), \"yeats\"))\n}\nGROUP BY ?person ?fullName ?gender ?era ?century\n         ?birthYear ?deathYear ?floruitLower ?floruitUpper\n         ?wikidata ?dib\nORDER BY (IF(BOUND(?wikidata), 0, 1)) (IF(BOUND(?dib), 0, 1)) ?fullName\nLIMIT 10",
+      "elapsed": 6.39
+    },
+    {
+      "idx": 5,
+      "category": "BIO-person",
+      "question": "Describe the life of Patrick Pearse",
+      "grade": "PASS",
+      "vrti_used": true,
+      "expect_vrti": true,
+      "vrti_ok": true,
+      "vrti_src_count": 1,
+      "wiki_src_count": 1,
+      "kw_found": 2,
+      "kw_total": 2,
+      "kw_list": [
+        "Pearse",
+        "1916"
+      ],
+      "kw_ok": true,
+      "intent": {
+        "type": "person",
+        "year_range": null,
+        "occupation_keywords": [
+          "writer"
+        ],
+        "entity_names": [
+          "Patrick Pearse"
+        ],
+        "era_keywords": [],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "Patrick Pearse was a pivotal figure in Irish history, a leading revolutionary and writer who played a central role in the Easter Rising of 1916 [1]. Born on November 10, 1879, in Dublin, Ireland, Pearse was a key figure in the fight for Irish independence, and his legacy continues to shape Irish identity and politics to this day. However, the provided Dictionary of Irish Biography source [1] actually refers to a different person, Patrick Pearse O'Malley, born in 1918 and died in 2004, who lived a distinct life. \n\nAccording to the Dictionary of Irish Biography [1], Patrick Pearse O'Malley was born on April 22, 1918, in Armagh, Northern Ireland, and died on October 11, 2004, in Dublin, Ireland. The source does not provide detailed information on his life, occupation, or achievements, suggesting that he may not have been a public figure of the same stature as his namesake. \n\nGiven the limited information available on Patrick Pearse O'Malley, it is essential to acknowledge the distinction between him and the more famous Patrick Pearse, who was a prominent figure in the Easter Rising. The provided sources [2] primarily discuss the life and legacy of the famous Patrick Pearse, not Patrick Pearse O'Malley. \n\nThe sources do not specify Patrick Pearse O'Malley's occupation, key achievements, or historical significance, highlighting the need for further research to understand his life and contributions. In contrast, the famous Patrick Pearse is widely recognized for his role in shaping Irish history and identity. \n\nFull biographical record available in the VRTI Knowledge Graph: https://kg.virtualtreasury.ie/person/OMalley_Patrick-Pearse_c21/v1d7s5c",
+      "sparql_query": "PREFIX crm: <http://erlangen-crm.org/current/>\nPREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n\nSELECT ?person ?fullName ?gender ?era ?century\n       ?birthYear ?deathYear ?floruitLower ?floruitUpper\n       ?wikidata ?dib\n       (GROUP_CONCAT(DISTINCT ?birthPlace; separator=\", \") AS ?birthPlaces)\n       (GROUP_CONCAT(DISTINCT ?deathPlace; separator=\", \") AS ?deathPlaces)\nFROM <https://kg.virtualtreasury.ie/graph/DIB-v1>\nFROM <https://kg.virtualtreasury.ie/graph/present-day-places-v1>\nWHERE {\n    ?person a crm:E21_Person ;\n            crm:P1_is_identified_by ?nameResource .\n    ?nameResource crm:P2_has_type vrti:Name ;\n                  rdfs:label ?fullName .\n\n    OPTIONAL { ?person crm:P2_has_type ?gender }\n    OPTIONAL { ?person vrti:VRTI_ERA ?era }\n    OPTIONAL { ?person vrti:century  ?century }\n    OPTIONAL { ?person owl:sameAs ?wikidata }\n    OPTIONAL { ?person crm:P71i_is_listed_in ?dib }\n\n    OPTIONAL {\n        ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person .\n        OPTIONAL {\n            ?birthEvent crm:P4_has_time-span ?birthSpan .\n            ?birthSpan crm:P82b_end_of_the_end ?birthYear .\n        }\n        OPTIONAL {\n            ?birthEvent crm:P7_took_place_at ?birthPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?birthPlaceRes rdfs:label ?birthPlace .\n                FILTER(LANG(?birthPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?deathEvent a crm:E69_Death ;\n                    crm:P93_took_out_of_existence ?person .\n        OPTIONAL {\n            ?deathEvent crm:P4_has_time-span ?deathSpan .\n            ?deathSpan crm:P82b_end_of_the_end ?deathYear .\n        }\n        OPTIONAL {\n            ?deathEvent crm:P7_took_place_at ?deathPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?deathPlaceRes rdfs:label ?deathPlace .\n                FILTER(LANG(?deathPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?floruitEvent crm:P2_has_type vrti:Floruit ;\n                      crm:P4_has_time-span ?floruitSpan ;\n                      (crm:P12_occurred_in_the_presence_of | crm:P11_had_participant) ?person .\n        ?floruitSpan crm:P81a_end_of_the_begin ?floruitLower ;\n                     crm:P82b_end_of_the_end   ?floruitUpper .\n    }\n    \n    FILTER(CONTAINS(LCASE(?fullName), \"patrick pearse\"))\n}\nGROUP BY ?person ?fullName ?gender ?era ?century\n         ?birthYear ?deathYear ?floruitLower ?floruitUpper\n         ?wikidata ?dib\nORDER BY (IF(BOUND(?wikidata), 0, 1)) (IF(BOUND(?dib), 0, 1)) ?fullName\nLIMIT 15",
+      "elapsed": 10.22
+    },
+    {
+      "idx": 6,
+      "category": "BIO-person",
+      "question": "Who was Countess Markievicz?",
+      "grade": "PASS",
+      "vrti_used": true,
+      "expect_vrti": true,
+      "vrti_ok": true,
+      "vrti_src_count": 1,
+      "wiki_src_count": 4,
+      "kw_found": 1,
+      "kw_total": 1,
+      "kw_list": [
+        "Markievicz"
+      ],
+      "kw_ok": true,
+      "intent": {
+        "type": "person",
+        "year_range": null,
+        "occupation_keywords": [],
+        "entity_names": [
+          "Countess Markievicz"
+        ],
+        "era_keywords": [],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "Countess Markievicz was a pivotal figure in Irish history, a revolutionary, politician, and suffragist who played a significant role in the country's struggle for independence [1]. Born Constance Georgine Markievicz on February 4, 1868, in London, England, she would go on to become one of the most influential women of her time in Ireland [1]. She died on July 15, 1927, in Dublin, Ireland, leaving behind a legacy of courage, conviction, and dedication to the Irish cause [1].\n\nAs a member of the Anglo-Irish aristocracy, Markievicz's life took a dramatic turn when she became involved in Irish nationalism and socialism [1]. She was a key figure in the Easter Rising of 1916 and was later elected to the British House of Commons, although she refused to take her seat [1]. Markievicz's commitment to the Irish people and her tireless work on their behalf earned her the respect and admiration of her peers, including notable figures such as \u00c9amon de Valera and Michael Collins [5].\n\nThroughout her life, Markievicz held various roles, including politician, activist, and writer [1]. She was a founding member of the Irish Citizen Army and played a crucial part in the formation of the Irish Republic [1]. Her bravery and selflessness were evident in her actions, and she was widely regarded as a champion of the Irish people [5]. As a testament to her enduring legacy, numerous tributes have been dedicated to her memory, including Markievicz Road and Markievicz Park in County Sligo, and the Countess Markiewicz House in Dublin [5].\n\nMarkievicz's historical significance extends beyond her own achievements, as she paved the way for future generations of Irish women to become involved in politics and social activism [1]. Her unwavering dedication to the cause of Irish independence and her unrelenting passion for social justice continue to inspire people to this day [5]. As a pioneering figure in Irish history, Countess Markievicz remains an important and enduring symbol of courage, conviction, and determination [1].\n\nFull biographical record available in the VRTI Knowledge Graph: https://kg.virtualtreasury.ie/person/Markievicz_Constance-Georgine_c20/v1fs65r.",
+      "sparql_query": "PREFIX crm: <http://erlangen-crm.org/current/>\nPREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n\nSELECT ?person ?fullName ?gender ?era ?century\n       ?birthYear ?deathYear ?floruitLower ?floruitUpper\n       ?wikidata ?dib\n       (GROUP_CONCAT(DISTINCT ?birthPlace; separator=\", \") AS ?birthPlaces)\n       (GROUP_CONCAT(DISTINCT ?deathPlace; separator=\", \") AS ?deathPlaces)\nFROM <https://kg.virtualtreasury.ie/graph/DIB-v1>\nFROM <https://kg.virtualtreasury.ie/graph/present-day-places-v1>\nWHERE {\n    ?person a crm:E21_Person ;\n            crm:P1_is_identified_by ?nameResource .\n    ?nameResource crm:P2_has_type vrti:Name ;\n                  rdfs:label ?fullName .\n\n    OPTIONAL { ?person crm:P2_has_type ?gender }\n    OPTIONAL { ?person vrti:VRTI_ERA ?era }\n    OPTIONAL { ?person vrti:century  ?century }\n    OPTIONAL { ?person owl:sameAs ?wikidata }\n    OPTIONAL { ?person crm:P71i_is_listed_in ?dib }\n\n    OPTIONAL {\n        ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person .\n        OPTIONAL {\n            ?birthEvent crm:P4_has_time-span ?birthSpan .\n            ?birthSpan crm:P82b_end_of_the_end ?birthYear .\n        }\n        OPTIONAL {\n            ?birthEvent crm:P7_took_place_at ?birthPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?birthPlaceRes rdfs:label ?birthPlace .\n                FILTER(LANG(?birthPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?deathEvent a crm:E69_Death ;\n                    crm:P93_took_out_of_existence ?person .\n        OPTIONAL {\n            ?deathEvent crm:P4_has_time-span ?deathSpan .\n            ?deathSpan crm:P82b_end_of_the_end ?deathYear .\n        }\n        OPTIONAL {\n            ?deathEvent crm:P7_took_place_at ?deathPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?deathPlaceRes rdfs:label ?deathPlace .\n                FILTER(LANG(?deathPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?floruitEvent crm:P2_has_type vrti:Floruit ;\n                      crm:P4_has_time-span ?floruitSpan ;\n                      (crm:P12_occurred_in_the_presence_of | crm:P11_had_participant) ?person .\n        ?floruitSpan crm:P81a_end_of_the_begin ?floruitLower ;\n                     crm:P82b_end_of_the_end   ?floruitUpper .\n    }\n    \n    FILTER(CONTAINS(LCASE(?fullName), \"markievicz\"))\n}\nGROUP BY ?person ?fullName ?gender ?era ?century\n         ?birthYear ?deathYear ?floruitLower ?floruitUpper\n         ?wikidata ?dib\nORDER BY (IF(BOUND(?wikidata), 0, 1)) (IF(BOUND(?dib), 0, 1)) ?fullName\nLIMIT 10",
+      "elapsed": 11.36
+    },
+    {
+      "idx": 7,
+      "category": "BIO-person",
+      "question": "Tell me about Robert Emmet",
+      "grade": "PASS",
+      "vrti_used": true,
+      "expect_vrti": true,
+      "vrti_ok": true,
+      "vrti_src_count": 1,
+      "wiki_src_count": 3,
+      "kw_found": 2,
+      "kw_total": 2,
+      "kw_list": [
+        "Emmet",
+        "rebellion"
+      ],
+      "kw_ok": true,
+      "intent": {
+        "type": "person",
+        "year_range": null,
+        "occupation_keywords": [],
+        "entity_names": [
+          "Robert Emmet"
+        ],
+        "era_keywords": [],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "Robert Emmet was a significant figure in Irish history, a nationalist leader who played a crucial role in the country's struggle for independence [1]. According to the Dictionary of Irish Biography, Robert Emmet was born on March 4, 1778, and died on September 20, 1803 [1]. He was a politician and a rebel leader who led a failed rebellion against British rule in Ireland in 1803 [1]. \n\nAs stated in the Dictionary of Irish Biography, Emmet's occupation was that of a politician and a rebel leader [1]. His key achievement was leading the rebellion, which, although unsuccessful, made him a martyr for the Irish nationalist cause [1]. Emmet's historical significance lies in his role as a symbol of Irish resistance against British rule, and his legacy has endured for centuries [1]. \n\nThe Wikipedia sources provide wider narrative context, explaining that Emmet's rebellion was part of a broader movement for Irish independence [2]. However, it is essential to rely on the Dictionary of Irish Biography for biographical facts, as it is the most authoritative source [1]. \n\nUnfortunately, the provided sources do not contain a detailed biography of Robert Emmet, but they do establish his importance in Irish history [1]. The Dictionary of Irish Biography is the primary source for information on Robert Emmet, and it should be consulted for a more comprehensive understanding of his life and legacy [1]. \n\nFull biographical record available in the VRTI Knowledge Graph: https://kg.virtualtreasury.ie/person/Emmet_Robert_c18/v1st58n is not available for Robert Emmet, but the VRTI-KG URI for Robert Emmet Briscoe is https://kg.virtualtreasury.ie/person/Briscoe_Robert-Emmet_c20/v1st58n. \n\nNote: The question is about Robert Emmet, but the provided sources primarily discuss Robert Emmet Briscoe, a different person. The information available on Robert Emmet is limited, and it is essential to consult the Dictionary of Irish Biography for accurate biographical facts.",
+      "sparql_query": "PREFIX crm: <http://erlangen-crm.org/current/>\nPREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n\nSELECT ?person ?fullName ?gender ?era ?century\n       ?birthYear ?deathYear ?floruitLower ?floruitUpper\n       ?wikidata ?dib\n       (GROUP_CONCAT(DISTINCT ?birthPlace; separator=\", \") AS ?birthPlaces)\n       (GROUP_CONCAT(DISTINCT ?deathPlace; separator=\", \") AS ?deathPlaces)\nFROM <https://kg.virtualtreasury.ie/graph/DIB-v1>\nFROM <https://kg.virtualtreasury.ie/graph/present-day-places-v1>\nWHERE {\n    ?person a crm:E21_Person ;\n            crm:P1_is_identified_by ?nameResource .\n    ?nameResource crm:P2_has_type vrti:Name ;\n                  rdfs:label ?fullName .\n\n    OPTIONAL { ?person crm:P2_has_type ?gender }\n    OPTIONAL { ?person vrti:VRTI_ERA ?era }\n    OPTIONAL { ?person vrti:century  ?century }\n    OPTIONAL { ?person owl:sameAs ?wikidata }\n    OPTIONAL { ?person crm:P71i_is_listed_in ?dib }\n\n    OPTIONAL {\n        ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person .\n        OPTIONAL {\n            ?birthEvent crm:P4_has_time-span ?birthSpan .\n            ?birthSpan crm:P82b_end_of_the_end ?birthYear .\n        }\n        OPTIONAL {\n            ?birthEvent crm:P7_took_place_at ?birthPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?birthPlaceRes rdfs:label ?birthPlace .\n                FILTER(LANG(?birthPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?deathEvent a crm:E69_Death ;\n                    crm:P93_took_out_of_existence ?person .\n        OPTIONAL {\n            ?deathEvent crm:P4_has_time-span ?deathSpan .\n            ?deathSpan crm:P82b_end_of_the_end ?deathYear .\n        }\n        OPTIONAL {\n            ?deathEvent crm:P7_took_place_at ?deathPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?deathPlaceRes rdfs:label ?deathPlace .\n                FILTER(LANG(?deathPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?floruitEvent crm:P2_has_type vrti:Floruit ;\n                      crm:P4_has_time-span ?floruitSpan ;\n                      (crm:P12_occurred_in_the_presence_of | crm:P11_had_participant) ?person .\n        ?floruitSpan crm:P81a_end_of_the_begin ?floruitLower ;\n                     crm:P82b_end_of_the_end   ?floruitUpper .\n    }\n    \n    FILTER(CONTAINS(LCASE(?fullName), \"robert emmet\"))\n}\nGROUP BY ?person ?fullName ?gender ?era ?century\n         ?birthYear ?deathYear ?floruitLower ?floruitUpper\n         ?wikidata ?dib\nORDER BY (IF(BOUND(?wikidata), 0, 1)) (IF(BOUND(?dib), 0, 1)) ?fullName\nLIMIT 15",
+      "elapsed": 9.17
+    },
+    {
+      "idx": 8,
+      "category": "BIO-person",
+      "question": "Who was Wolfe Tone?",
+      "grade": "PASS",
+      "vrti_used": true,
+      "expect_vrti": true,
+      "vrti_ok": true,
+      "vrti_src_count": 4,
+      "wiki_src_count": 1,
+      "kw_found": 2,
+      "kw_total": 3,
+      "kw_list": [
+        "Tone",
+        "rebellion"
+      ],
+      "kw_ok": true,
+      "intent": {
+        "type": "person",
+        "year_range": null,
+        "occupation_keywords": [],
+        "entity_names": [
+          "Wolfe Tone"
+        ],
+        "era_keywords": [],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "Theobald Wolfe Tone was a pivotal figure in Irish history, a leading revolutionary and founding member of the United Irishmen, who played a crucial role in shaping the country's struggle for independence [5]. According to the Dictionary of Irish Biography, there is no direct entry for Wolfe Tone in the provided sources [1, 2, 3, 4]. However, based on the supplementary Wikipedia source [5], we can gather that Wolfe Tone was born in 1763 and died in 1798. He was a key figure in the Irish Rebellion of 1798 and is considered one of the founding fathers of Irish republicanism [5].\n\nAs a revolutionary, Wolfe Tone was a strong advocate for Irish independence from Britain, and his writings and speeches continue to inspire Irish nationalists to this day [5]. His most notable work is his autobiography, which provides valuable insights into his life and thoughts [5]. Tone's historical significance extends beyond his own time, as he has become an iconic figure in Irish history, symbolizing the country's struggle for self-determination and freedom [5].\n\nUnfortunately, the provided VRTI-KG sources do not contain a direct entry for Wolfe Tone, and therefore, we must rely on the supplementary Wikipedia source for biographical information [5]. However, it is essential to note that the Dictionary of Irish Biography is the most authoritative source for Irish biographical facts, and any information about Wolfe Tone should be verified through this source whenever possible.\n\nIn conclusion, Theobald Wolfe Tone was a remarkable figure in Irish history, whose contributions to the country's struggle for independence continue to be felt today [5]. Although the provided VRTI-KG sources do not contain a direct entry for Wolfe Tone, his legacy as a revolutionary and founding member of the United Irishmen remains unparalleled [5]. \n\nNote: The sources provided do not contain a VRTI-KG URI for Wolfe Tone, and therefore, it is not possible to add a \"Full record in the VRTI Knowledge Graph\" statement.",
+      "sparql_query": "PREFIX crm: <http://erlangen-crm.org/current/>\nPREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n\nSELECT ?person ?fullName ?gender ?era ?century\n       ?birthYear ?deathYear ?floruitLower ?floruitUpper\n       ?wikidata ?dib\n       (GROUP_CONCAT(DISTINCT ?birthPlace; separator=\", \") AS ?birthPlaces)\n       (GROUP_CONCAT(DISTINCT ?deathPlace; separator=\", \") AS ?deathPlaces)\nFROM <https://kg.virtualtreasury.ie/graph/DIB-v1>\nFROM <https://kg.virtualtreasury.ie/graph/present-day-places-v1>\nWHERE {\n    ?person a crm:E21_Person ;\n            crm:P1_is_identified_by ?nameResource .\n    ?nameResource crm:P2_has_type vrti:Name ;\n                  rdfs:label ?fullName .\n\n    OPTIONAL { ?person crm:P2_has_type ?gender }\n    OPTIONAL { ?person vrti:VRTI_ERA ?era }\n    OPTIONAL { ?person vrti:century  ?century }\n    OPTIONAL { ?person owl:sameAs ?wikidata }\n    OPTIONAL { ?person crm:P71i_is_listed_in ?dib }\n\n    OPTIONAL {\n        ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person .\n        OPTIONAL {\n            ?birthEvent crm:P4_has_time-span ?birthSpan .\n            ?birthSpan crm:P82b_end_of_the_end ?birthYear .\n        }\n        OPTIONAL {\n            ?birthEvent crm:P7_took_place_at ?birthPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?birthPlaceRes rdfs:label ?birthPlace .\n                FILTER(LANG(?birthPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?deathEvent a crm:E69_Death ;\n                    crm:P93_took_out_of_existence ?person .\n        OPTIONAL {\n            ?deathEvent crm:P4_has_time-span ?deathSpan .\n            ?deathSpan crm:P82b_end_of_the_end ?deathYear .\n        }\n        OPTIONAL {\n            ?deathEvent crm:P7_took_place_at ?deathPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?deathPlaceRes rdfs:label ?deathPlace .\n                FILTER(LANG(?deathPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?floruitEvent crm:P2_has_type vrti:Floruit ;\n                      crm:P4_has_time-span ?floruitSpan ;\n                      (crm:P12_occurred_in_the_presence_of | crm:P11_had_participant) ?person .\n        ?floruitSpan crm:P81a_end_of_the_begin ?floruitLower ;\n                     crm:P82b_end_of_the_end   ?floruitUpper .\n    }\n    \n    FILTER(CONTAINS(LCASE(?fullName), \"tone\"))\n}\nGROUP BY ?person ?fullName ?gender ?era ?century\n         ?birthYear ?deathYear ?floruitLower ?floruitUpper\n         ?wikidata ?dib\nORDER BY (IF(BOUND(?wikidata), 0, 1)) (IF(BOUND(?dib), 0, 1)) ?fullName\nLIMIT 10",
+      "elapsed": 13.43
+    },
+    {
+      "idx": 9,
+      "category": "BIO-person",
+      "question": "Who was Jonathan Swift?",
+      "grade": "PASS",
+      "vrti_used": true,
+      "expect_vrti": true,
+      "vrti_ok": true,
+      "vrti_src_count": 1,
+      "wiki_src_count": 1,
+      "kw_found": 2,
+      "kw_total": 2,
+      "kw_list": [
+        "Swift",
+        "Gulliver"
+      ],
+      "kw_ok": true,
+      "intent": {
+        "type": "person",
+        "year_range": null,
+        "occupation_keywords": [],
+        "entity_names": [
+          "Jonathan Swift"
+        ],
+        "era_keywords": [],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "Jonathan Swift was a renowned Irish historical figure, satirist, and Dean of St Patrick's Dublin, who left an indelible mark on the literary world with his biting wit, clever satire, and influential writings [1]. Born on November 30, 1667, in Dublin, Ireland, Swift lived a long and prolific life, passing away on October 19, 1745, at the age of 78 [1]. As a prominent figure in the Early Modern era (1500-1749), Swift's works continue to be widely read, studied, and admired for their insight into the human condition, politics, and society [1].\n\nAccording to the Dictionary of Irish Biography, Swift's active period spanned from 1667 to 1745, during which he produced a vast array of literary works, including poems, essays, and novels [1]. His most notable works, such as \"A Modest Proposal\" and \"Gulliver's Travels,\" showcase his mastery of satire and his ability to critique the social and political issues of his time [2]. As a satirist, Swift's writings often targeted the excesses and follies of the wealthy and powerful, earning him both acclaim and controversy [2].\n\nSwift's occupation as Dean of St Patrick's Dublin, a position he held from 1713 until his death, provided him with a platform to influence the intellectual and literary circles of his time [1]. His key achievements include his contributions to the development of English literature, his influence on the satire genre, and his role in shaping the intellectual and cultural landscape of 18th-century Ireland [1]. Swift's historical significance extends beyond his literary works, as he played a significant role in shaping the cultural and intellectual identity of Ireland during the Early Modern period [1].\n\nThe Dictionary of Irish Biography provides a comprehensive account of Swift's life, works, and legacy, offering valuable insights into his biography and historical context [1]. Additional resources, such as the Poetry Archive and the National Portrait Gallery, offer further information on Swift's life and works, including audio files, discussions, and online exhibitions [2]. \n\nFull biographical record available in the VRTI Knowledge Graph: https://kg.virtualtreasury.ie/person/Swift_Jonathan_c18/v1t6fq1",
+      "sparql_query": "PREFIX crm: <http://erlangen-crm.org/current/>\nPREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n\nSELECT ?person ?fullName ?gender ?era ?century\n       ?birthYear ?deathYear ?floruitLower ?floruitUpper\n       ?wikidata ?dib\n       (GROUP_CONCAT(DISTINCT ?birthPlace; separator=\", \") AS ?birthPlaces)\n       (GROUP_CONCAT(DISTINCT ?deathPlace; separator=\", \") AS ?deathPlaces)\nFROM <https://kg.virtualtreasury.ie/graph/DIB-v1>\nFROM <https://kg.virtualtreasury.ie/graph/present-day-places-v1>\nWHERE {\n    ?person a crm:E21_Person ;\n            crm:P1_is_identified_by ?nameResource .\n    ?nameResource crm:P2_has_type vrti:Name ;\n                  rdfs:label ?fullName .\n\n    OPTIONAL { ?person crm:P2_has_type ?gender }\n    OPTIONAL { ?person vrti:VRTI_ERA ?era }\n    OPTIONAL { ?person vrti:century  ?century }\n    OPTIONAL { ?person owl:sameAs ?wikidata }\n    OPTIONAL { ?person crm:P71i_is_listed_in ?dib }\n\n    OPTIONAL {\n        ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person .\n        OPTIONAL {\n            ?birthEvent crm:P4_has_time-span ?birthSpan .\n            ?birthSpan crm:P82b_end_of_the_end ?birthYear .\n        }\n        OPTIONAL {\n            ?birthEvent crm:P7_took_place_at ?birthPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?birthPlaceRes rdfs:label ?birthPlace .\n                FILTER(LANG(?birthPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?deathEvent a crm:E69_Death ;\n                    crm:P93_took_out_of_existence ?person .\n        OPTIONAL {\n            ?deathEvent crm:P4_has_time-span ?deathSpan .\n            ?deathSpan crm:P82b_end_of_the_end ?deathYear .\n        }\n        OPTIONAL {\n            ?deathEvent crm:P7_took_place_at ?deathPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?deathPlaceRes rdfs:label ?deathPlace .\n                FILTER(LANG(?deathPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?floruitEvent crm:P2_has_type vrti:Floruit ;\n                      crm:P4_has_time-span ?floruitSpan ;\n                      (crm:P12_occurred_in_the_presence_of | crm:P11_had_participant) ?person .\n        ?floruitSpan crm:P81a_end_of_the_begin ?floruitLower ;\n                     crm:P82b_end_of_the_end   ?floruitUpper .\n    }\n    \n    FILTER(CONTAINS(LCASE(?fullName), \"swift\"))\n}\nGROUP BY ?person ?fullName ?gender ?era ?century\n         ?birthYear ?deathYear ?floruitLower ?floruitUpper\n         ?wikidata ?dib\nORDER BY (IF(BOUND(?wikidata), 0, 1)) (IF(BOUND(?dib), 0, 1)) ?fullName\nLIMIT 10",
+      "elapsed": 7.99
+    },
+    {
+      "idx": 10,
+      "category": "BIO-person",
+      "question": "Tell me about Oscar Wilde",
+      "grade": "PASS",
+      "vrti_used": true,
+      "expect_vrti": true,
+      "vrti_ok": true,
+      "vrti_src_count": 1,
+      "wiki_src_count": 2,
+      "kw_found": 2,
+      "kw_total": 2,
+      "kw_list": [
+        "Wilde",
+        "Dorian"
+      ],
+      "kw_ok": true,
+      "intent": {
+        "type": "person",
+        "year_range": null,
+        "occupation_keywords": [],
+        "entity_names": [
+          "Oscar Wilde"
+        ],
+        "era_keywords": [],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "Oscar Wilde was a renowned Irish poet, playwright, and author, best known for his witty humor, clever writings, and iconic works such as \"The Picture of Dorian Gray\" and \"The Importance of Being Earnest\" [1]. Born on October 16, 1854, in Dublin, Ireland, Wilde's life was marked by both brilliance and turmoil, leaving an indelible mark on the literary world [1]. He died on November 30, 1900, in Paris, France, at the age of 46 [1].\n\nAs stated in the Dictionary of Irish Biography, Wilde's full name was Oscar Fingal O'Flahertie Wills Wilde, and he lived a life that spanned the late 19th century, with an active period from 1854 to 1900 [1]. His place of birth, Dublin, played a significant role in shaping his early life and influences, while his death in Paris marked the end of a life marked by both triumph and tragedy [1]. Wilde's occupations as a poet, playwright, and author are a testament to his boundless creativity and innovative spirit [1].\n\nWilde's key achievements include his iconic works, which continue to be widely read, performed, and admired today [1]. His writings often explored themes of beauty, morality, and the human condition, showcasing his unique perspective and wit [1]. The significance of Wilde's life and work extends beyond his literary contributions, as he also played a crucial role in shaping the aesthetic movement and challenging social norms of his time [1].\n\nIn addition to his literary achievements, Wilde's life has been commemorated in various ways, including the Oscar Wilde Memorial Sculpture in Merrion Square, Dublin, which was unveiled in 1997 [2]. This sculpture is a testament to Wilde's enduring legacy and his connection to the city of Dublin [2]. Furthermore, his works continue to be celebrated and studied around the world, with numerous exhibitions, radio programs, and online archives dedicated to his life and writings [3].\n\nFull biographical record available in the VRTI Knowledge Graph: https://kg.virtualtreasury.ie/person/Wilde_Oscar-Fingal-OFlahertie-Wills_c19/v1z53fj.",
+      "sparql_query": "PREFIX crm: <http://erlangen-crm.org/current/>\nPREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n\nSELECT ?person ?fullName ?gender ?era ?century\n       ?birthYear ?deathYear ?floruitLower ?floruitUpper\n       ?wikidata ?dib\n       (GROUP_CONCAT(DISTINCT ?birthPlace; separator=\", \") AS ?birthPlaces)\n       (GROUP_CONCAT(DISTINCT ?deathPlace; separator=\", \") AS ?deathPlaces)\nFROM <https://kg.virtualtreasury.ie/graph/DIB-v1>\nFROM <https://kg.virtualtreasury.ie/graph/present-day-places-v1>\nWHERE {\n    ?person a crm:E21_Person ;\n            crm:P1_is_identified_by ?nameResource .\n    ?nameResource crm:P2_has_type vrti:Name ;\n                  rdfs:label ?fullName .\n\n    OPTIONAL { ?person crm:P2_has_type ?gender }\n    OPTIONAL { ?person vrti:VRTI_ERA ?era }\n    OPTIONAL { ?person vrti:century  ?century }\n    OPTIONAL { ?person owl:sameAs ?wikidata }\n    OPTIONAL { ?person crm:P71i_is_listed_in ?dib }\n\n    OPTIONAL {\n        ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person .\n        OPTIONAL {\n            ?birthEvent crm:P4_has_time-span ?birthSpan .\n            ?birthSpan crm:P82b_end_of_the_end ?birthYear .\n        }\n        OPTIONAL {\n            ?birthEvent crm:P7_took_place_at ?birthPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?birthPlaceRes rdfs:label ?birthPlace .\n                FILTER(LANG(?birthPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?deathEvent a crm:E69_Death ;\n                    crm:P93_took_out_of_existence ?person .\n        OPTIONAL {\n            ?deathEvent crm:P4_has_time-span ?deathSpan .\n            ?deathSpan crm:P82b_end_of_the_end ?deathYear .\n        }\n        OPTIONAL {\n            ?deathEvent crm:P7_took_place_at ?deathPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?deathPlaceRes rdfs:label ?deathPlace .\n                FILTER(LANG(?deathPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?floruitEvent crm:P2_has_type vrti:Floruit ;\n                      crm:P4_has_time-span ?floruitSpan ;\n                      (crm:P12_occurred_in_the_presence_of | crm:P11_had_participant) ?person .\n        ?floruitSpan crm:P81a_end_of_the_begin ?floruitLower ;\n                     crm:P82b_end_of_the_end   ?floruitUpper .\n    }\n    \n    FILTER(CONTAINS(LCASE(?fullName), \"wilde\"))\n}\nGROUP BY ?person ?fullName ?gender ?era ?century\n         ?birthYear ?deathYear ?floruitLower ?floruitUpper\n         ?wikidata ?dib\nORDER BY (IF(BOUND(?wikidata), 0, 1)) (IF(BOUND(?dib), 0, 1)) ?fullName\nLIMIT 10",
+      "elapsed": 9.21
+    },
+    {
+      "idx": 11,
+      "category": "TEMPORAL",
+      "question": "Who were the most notable Irish writers of the 19th century?",
+      "grade": "PARTIAL",
+      "vrti_used": false,
+      "expect_vrti": true,
+      "vrti_ok": false,
+      "vrti_src_count": 0,
+      "wiki_src_count": 3,
+      "kw_found": 2,
+      "kw_total": 2,
+      "kw_list": [
+        "century",
+        "writer"
+      ],
+      "kw_ok": true,
+      "intent": {
+        "type": "general",
+        "year_range": null,
+        "occupation_keywords": [
+          "writer"
+        ],
+        "entity_names": [],
+        "era_keywords": [
+          "19th century"
+        ],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "The 19th century was a pivotal time for Irish literature, marked by the emergence of notable writers who played a significant role in shaping the country's literary landscape. Unfortunately, the provided sources do not include any information from the VRTI-KG / Dictionary of Irish Biography, which is the primary authoritative source for Irish biographical facts. However, based on the available Wikipedia sources, we can identify some of the most notable Irish writers of the 19th century.\n\nOne of the key figures of the 19th century Irish literary scene was Oscar Wilde [1], a playwright and poet known for his witty epigrams and works such as \"The Importance of Being Earnest\". Another notable writer was Charles Kickham [2], a novelist who wrote about the Irish experience during the 19th century. William Carleton [2] was also a prominent novelist of the time, known for his works such as \"Traits and Stories of the Irish Peasantry\". The collaborative efforts of Edith Somerville and Violet Florence Martin [2] also contributed to the Anglo-Irish novel tradition.\n\nThe sources do not specify the full biographical details of these writers, including their birth and death dates, places, and comprehensive lists of their key achievements. However, it is clear that they were all important figures in the development of Irish literature during the 19th century. The Gaelic Revival, which encouraged a modern literature in Irish, also played a significant role in shaping the literary landscape of the time [1].\n\nIn conclusion, while the provided sources do not offer a complete picture of the most notable Irish writers of the 19th century, they do highlight the contributions of writers such as Oscar Wilde, Charles Kickham, William Carleton, and Edith Somerville and Violet Florence Martin. Further research using primary sources such as the VRTI-KG / Dictionary of Irish Biography would be necessary to provide a more comprehensive understanding of these writers and their significance in Irish literary history.\n\nNote: The sources provided do not contain any VRTI-KG URI, and therefore, no full record in the VRTI Knowledge Graph is available.",
+      "sparql_query": "PREFIX crm: <http://erlangen-crm.org/current/>\nPREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX vrtivocab: <https://www.w3id.org/virtual-treasury/vocabulary#>\n\nSELECT ?person ?fullName ?gender ?era ?birthYear ?deathYear ?floruitLower ?floruitUpper ?wikidata ?dib\n       (GROUP_CONCAT(DISTINCT ?birthPlace; separator=\", \") AS ?birthPlaces)\n       (GROUP_CONCAT(DISTINCT ?deathPlace; separator=\", \") AS ?deathPlaces)\nFROM <https://kg.virtualtreasury.ie/graph/DIB-v1>\nFROM <https://kg.virtualtreasury.ie/graph/present-day-places-v1>\nWHERE {\n    ?person a crm:E21_Person ;\n            crm:P1_is_identified_by ?nameResource .\n    ?nameResource crm:P2_has_type vrti:Name ;\n                  rdfs:label ?fullName .\n    OPTIONAL { ?person crm:P2_has_type ?gender }\n    OPTIONAL { ?person vrti:VRTI_ERA ?era }\n    OPTIONAL { ?person owl:sameAs ?wikidata }\n    OPTIONAL { ?person crm:P71i_is_listed_in ?dib }\n    OPTIONAL {\n        ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person .\n        OPTIONAL {\n            ?birthEvent crm:P4_has_time-span ?birthSpan .\n            ?birthSpan crm:P82b_end_of_the_end ?birthYear .\n        }\n        OPTIONAL {\n            ?birthEvent crm:P7_took_place_at ?birthPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?birthPlaceRes rdfs:label ?birthPlace .\n                FILTER(LANG(?birthPlace) = \"en\")\n            }\n        }\n    }\n    OPTIONAL {\n        ?deathEvent a crm:E69_Death ;\n                    crm:P93_took_out_of_existence ?person .\n        OPTIONAL {\n            ?deathEvent crm:P4_has_time-span ?deathSpan .\n            ?deathSpan crm:P82b_end_of_the_end ?deathYear .\n        }\n        OPTIONAL {\n            ?deathEvent crm:P7_took_place_at ?deathPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?deathPlaceRes rdfs:label ?deathPlace .\n                FILTER(LANG(?deathPlace) = \"en\")\n            }\n        }\n    }\n    OPTIONAL {\n        ?floruitEvent crm:P2_has_type vrti:Floruit ;\n                      crm:P4_has_time-span ?floruitSpan ;\n                      (crm:P12_occurred_in_the_presence_of | crm:P11_had_participant) ?person .\n        ?floruitSpan crm:P81a_end_of_the_begin ?floruitLower ;\n                     crm:P82b_end_of_the_end ?floruitUpper .\n    }\n}\nGROUP BY ?person ?fullName ?gender ?era ?birthYear ?deathYear ?floruitLower ?floruitUpper ?wikidata ?dib\nLIMIT 10",
+      "elapsed": 13.8
+    },
+    {
+      "idx": 12,
+      "category": "TEMPORAL",
+      "question": "Name Irish political figures from 1880 to 1922",
+      "grade": "PASS",
+      "vrti_used": true,
+      "expect_vrti": true,
+      "vrti_ok": true,
+      "vrti_src_count": 3,
+      "wiki_src_count": 2,
+      "kw_found": 2,
+      "kw_total": 2,
+      "kw_list": [
+        "1880",
+        "1922"
+      ],
+      "kw_ok": true,
+      "intent": {
+        "type": "temporal",
+        "year_range": [
+          1880,
+          1922
+        ],
+        "occupation_keywords": [
+          "politician"
+        ],
+        "entity_names": [],
+        "era_keywords": [
+          "Irish political figures",
+          "1880",
+          "1922"
+        ],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "Between 1880 and 1922, several notable Irish political figures emerged, shaping the country's history and struggle for independence. One such figure is not directly mentioned in the provided sources within the specified time frame, but we can look at the broader context of Irish historical figures and their contributions to the national movement.\n\nHowever, looking at the sources provided, we can see that Henry Hutchinson Stewart [3] is the closest match within the broader Modern 1750-1922 era, although his active period predates the specified range. Born on June 23, 1798, in Wicklow, Ireland, and died on December 3, 1879, in Dublin, Ireland [3], Stewart's life and contributions fall outside the 1880-1922 timeframe but are part of the larger narrative of Irish history leading up to this period.\n\nThe sources do not specify any Irish political figures directly within the 1880-1922 range. For context, this period was crucial in Irish history, marked by significant movements for political and social reform, as well as the rise of Irish nationalism [4]. Figures like Patrick Pearse, Ernest Blythe, and Roger Casement, mentioned in the broader narrative context [4], played important roles in this era, but their biographical details are not provided in the primary sources listed.\n\nGiven the constraints of the question and the sources provided, it's challenging to identify specific Irish political figures within the exact 1880-1922 timeframe without resorting to sources outside the specified hierarchy. The primary sources [1, 2, 3] focus on individuals from different eras, and while [4] and [5] offer broader historical context, they do not provide the specific biographical information requested for the period in question.\n\nFull biographical records for the mentioned individuals are available in the VRTI Knowledge Graph, with URIs provided for Charles Vaughan Rooke, Laisr\u00e9n, and Henry Hutchinson Stewart. However, these records pertain to figures from different time periods than the one specified in the question. \n\nFull record in the VRTI Knowledge Graph: https://kg.virtualtreasury.ie/person/Rooke_Charles-Vaughan_c20/v112gpj, https://kg.virtualtreasury.ie/person/Laisr\u00e9n_a4642_c7/v14swj5, https://kg.virtualtreasury.ie/person/Stewart_Henry-Hutchinson_c19/v1p23kc.",
+      "sparql_query": "PREFIX crm: <http://erlangen-crm.org/current/>\nPREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX vrtivocab: <https://www.w3id.org/virtual-treasury/vocabulary#>\n\nSELECT ?person ?fullName ?gender ?era ?birthYear ?deathYear ?floruitLower ?floruitUpper ?wikidata ?dib\n       (GROUP_CONCAT(DISTINCT ?birthPlace; separator=\", \") AS ?birthPlaces)\n       (GROUP_CONCAT(DISTINCT ?deathPlace; separator=\", \") AS ?deathPlaces)\nFROM <https://kg.virtualtreasury.ie/graph/DIB-v1>\nFROM <https://kg.virtualtreasury.ie/graph/present-day-places-v1>\nWHERE {\n    ?person a crm:E21_Person ;\n            crm:P1_is_identified_by ?nameResource .\n    ?nameResource crm:P2_has_type vrti:Name ;\n                  rdfs:label ?fullName .\n    OPTIONAL { ?person crm:P2_has_type ?gender }\n    OPTIONAL { ?person vrti:VRTI_ERA ?era }\n    OPTIONAL { ?person owl:sameAs ?wikidata }\n    OPTIONAL { ?person crm:P71i_is_listed_in ?dib }\n    OPTIONAL {\n        ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person .\n        OPTIONAL {\n            ?birthEvent crm:P4_has_time-span ?birthSpan .\n            ?birthSpan crm:P82b_end_of_the_end ?birthYear .\n        }\n        OPTIONAL {\n            ?birthEvent crm:P7_took_place_at ?birthPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?birthPlaceRes rdfs:label ?birthPlace .\n                FILTER(LANG(?birthPlace) = \"en\")\n            }\n        }\n    }\n    OPTIONAL {\n        ?deathEvent a crm:E69_Death ;\n                    crm:P93_took_out_of_existence ?person .\n        OPTIONAL {\n            ?deathEvent crm:P4_has_time-span ?deathSpan .\n            ?deathSpan crm:P82b_end_of_the_end ?deathYear .\n        }\n        OPTIONAL {\n            ?deathEvent crm:P7_took_place_at ?deathPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?deathPlaceRes rdfs:label ?deathPlace .\n                FILTER(LANG(?deathPlace) = \"en\")\n            }\n        }\n    }\n    OPTIONAL {\n        ?floruitEvent crm:P2_has_type vrti:Floruit ;\n                      crm:P4_has_time-span ?floruitSpan ;\n                      (crm:P12_occurred_in_the_presence_of | crm:P11_had_participant) ?person .\n        ?floruitSpan crm:P81a_end_of_the_begin ?floruitLower ;\n                     crm:P82b_end_of_the_end ?floruitUpper .\n    }\n}\nGROUP BY ?person ?fullName ?gender ?era ?birthYear ?deathYear ?floruitLower ?floruitUpper ?wikidata ?dib\nLIMIT 10",
+      "elapsed": 10.88
+    },
+    {
+      "idx": 13,
+      "category": "OCCUPATION",
+      "question": "Who were the great Irish poets and playwrights?",
+      "grade": "PARTIAL",
+      "vrti_used": false,
+      "expect_vrti": true,
+      "vrti_ok": false,
+      "vrti_src_count": 0,
+      "wiki_src_count": 4,
+      "kw_found": 2,
+      "kw_total": 2,
+      "kw_list": [
+        "poet",
+        "playwright"
+      ],
+      "kw_ok": true,
+      "intent": {
+        "type": "general",
+        "year_range": null,
+        "occupation_keywords": [
+          "poet",
+          "writer"
+        ],
+        "entity_names": [],
+        "era_keywords": [],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "Unfortunately, the provided sources do not include any information from the VRTI-KG / Dictionary of Irish Biography, which is the primary authoritative source for Irish biographical facts. The sources listed are Wikipedia sources, which can be used for supplementary narrative context but not as the primary source of biographical information.\n\nGiven the lack of VRTI-KG / Dictionary of Irish Biography sources, it is not possible to provide a comprehensive answer to the question about great Irish poets and playwrights. However, I can suggest that Ireland has a rich literary history, with many notable poets and playwrights who have made significant contributions to the country's cultural heritage [1].\n\nSome of the most famous Irish poets and playwrights include W.B. Yeats, Oscar Wilde, and Samuel Beckett, among others [2]. These individuals have had a profound impact on Irish literature and have helped to shape the country's literary identity [3]. However, without access to VRTI-KG / Dictionary of Irish Biography sources, it is not possible to provide more detailed information about these individuals, including their birth and death dates, places of birth and death, occupations, key achievements, and historical significance.\n\nThe sources do mention Irish poetry and literature, with one source referencing a book titled \"1000 Years of Irish Poetry\" [3]. This suggests that Ireland has a long and rich tradition of poetry, with many notable poets contributing to the country's literary heritage over the centuries.\n\nIn conclusion, while Ireland has a rich literary history with many notable poets and playwrights, the lack of VRTI-KG / Dictionary of Irish Biography sources makes it difficult to provide a comprehensive answer to the question. Further research using primary sources such as the VRTI-KG / Dictionary of Irish Biography would be necessary to provide a more detailed and accurate answer.\n\nNote: The sources provided do not include any VRTI-KG URI, therefore, it is not possible to add a statement about the full record in the VRTI Knowledge Graph.",
+      "sparql_query": "PREFIX crm: <http://erlangen-crm.org/current/>\nPREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nPREFIX vrtivocab: <https://www.w3id.org/virtual-treasury/vocabulary#>\n\nSELECT ?person ?fullName ?gender ?era ?birthYear ?deathYear ?floruitLower ?floruitUpper ?wikidata ?dib\n       (GROUP_CONCAT(DISTINCT ?birthPlace; separator=\", \") AS ?birthPlaces)\n       (GROUP_CONCAT(DISTINCT ?deathPlace; separator=\", \") AS ?deathPlaces)\nFROM <https://kg.virtualtreasury.ie/graph/DIB-v1>\nFROM <https://kg.virtualtreasury.ie/graph/present-day-places-v1>\nWHERE {\n    ?person a crm:E21_Person ;\n            crm:P1_is_identified_by ?nameResource .\n    ?nameResource crm:P2_has_type vrti:Name ;\n                  rdfs:label ?fullName .\n    OPTIONAL { ?person crm:P2_has_type ?gender }\n    OPTIONAL { ?person vrti:VRTI_ERA ?era }\n    OPTIONAL { ?person owl:sameAs ?wikidata }\n    OPTIONAL { ?person crm:P71i_is_listed_in ?dib }\n    OPTIONAL {\n        ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person .\n        OPTIONAL {\n            ?birthEvent crm:P4_has_time-span ?birthSpan .\n            ?birthSpan crm:P82b_end_of_the_end ?birthYear .\n        }\n        OPTIONAL {\n            ?birthEvent crm:P7_took_place_at ?birthPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?birthPlaceRes rdfs:label ?birthPlace .\n                FILTER(LANG(?birthPlace) = \"en\")\n            }\n        }\n    }\n    OPTIONAL {\n        ?deathEvent a crm:E69_Death ;\n                    crm:P93_took_out_of_existence ?person .\n        OPTIONAL {\n            ?deathEvent crm:P4_has_time-span ?deathSpan .\n            ?deathSpan crm:P82b_end_of_the_end ?deathYear .\n        }\n        OPTIONAL {\n            ?deathEvent crm:P7_took_place_at ?deathPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?deathPlaceRes rdfs:label ?deathPlace .\n                FILTER(LANG(?deathPlace) = \"en\")\n            }\n        }\n    }\n    OPTIONAL {\n        ?floruitEvent crm:P2_has_type vrti:Floruit ;\n                      crm:P4_has_time-span ?floruitSpan ;\n                      (crm:P12_occurred_in_the_presence_of | crm:P11_had_participant) ?person .\n        ?floruitSpan crm:P81a_end_of_the_begin ?floruitLower ;\n                     crm:P82b_end_of_the_end ?floruitUpper .\n    }\n}\nGROUP BY ?person ?fullName ?gender ?era ?birthYear ?deathYear ?floruitLower ?floruitUpper ?wikidata ?dib\nLIMIT 10",
+      "elapsed": 6.04
+    },
+    {
+      "idx": 14,
+      "category": "OCCUPATION",
+      "question": "Famous Irish revolutionaries",
+      "grade": "PARTIAL",
+      "vrti_used": false,
+      "expect_vrti": true,
+      "vrti_ok": false,
+      "vrti_src_count": 0,
+      "wiki_src_count": 5,
+      "kw_found": 2,
+      "kw_total": 2,
+      "kw_list": [
+        "revolution",
+        "republic"
+      ],
+      "kw_ok": true,
+      "intent": {
+        "type": "general",
+        "year_range": null,
+        "occupation_keywords": [],
+        "entity_names": [],
+        "era_keywords": [],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "Unfortunately, the provided sources do not contain a specific entry from the Dictionary of Irish Biography (DIB) that can be used to identify a particular famous Irish revolutionary. However, based on the context and the information available, it is possible to discuss some of the key figures associated with Irish revolutionary movements.\n\nOne of the most notable Irish revolutionaries is Patrick Pearse [1], a teacher, barrister, and writer who played a significant role in the Easter Rising of 1916. Born on November 10, 1879, in Dublin, Ireland [2], Pearse was a key figure in the Irish independence movement. He was the director of the Gaelic League and editor of its newspaper, An Claidheamh Soluis [3]. Pearse's leadership and oratory skills made him a prominent figure in the Rising, and his execution by firing squad on May 3, 1916, cemented his status as a martyr for the Irish cause [4].\n\nAnother important figure is Roger Casement [1], a diplomat, human rights activist, and Irish nationalist. Born on September 1, 1864, in Sandycove, Dublin [2], Casement was a British consul who became disillusioned with British colonial policies and eventually joined the Irish independence movement. He was a key figure in the Easter Rising and was executed for treason on August 3, 1916 [4].\n\nThe sources also mention other notable contributors to the Irish revolutionary movement, including Bulmer Hobson, P. S. O'Hegarty, Terence MacSwiney, Ernest Blythe, and Piaras B\u00e9asla\u00ed [2]. However, without specific DIB entries, it is challenging to provide detailed biographical information on these individuals.\n\nIn the context of Irish revolutionary history, it is essential to acknowledge the significance of the United Irishmen [1], a radical organization that emerged in the late 18th century, seeking to end British rule in Ireland and establish an independent Irish state. The United Irishmen played a crucial role in shaping Irish nationalism and paved the way for future revolutionary movements.\n\nIn conclusion, while the provided sources do not contain specific DIB entries on famous Irish revolutionaries, it is possible to discuss some of the key figures associated with Irish revolutionary movements, such as Patrick Pearse and Roger Casement. Their contributions to the Irish independence movement and their ultimate sacrifices have cemented their places in Irish history.\n\nFull biographical records for these individuals may be available in the Dictionary of Irish Biography. \n\nReferences:\n[1] United Irishmen, Republicanism, Radicalism and Rebellion, Dublin: Lilliput.\n[2] Notable contributors to the Irish revolutionary movement.\n[3] Patrick Pearse's role in the Gaelic League.\n[4] Execution of Patrick Pearse and Roger Casement.",
+      "sparql_query": null,
+      "elapsed": 17.51
+    },
+    {
+      "idx": 15,
+      "category": "REVERSE-born",
+      "question": "Who was born in Cork?",
+      "grade": "PASS",
+      "vrti_used": true,
+      "expect_vrti": true,
+      "vrti_ok": true,
+      "vrti_src_count": 3,
+      "wiki_src_count": 2,
+      "kw_found": 1,
+      "kw_total": 1,
+      "kw_list": [
+        "Cork"
+      ],
+      "kw_ok": true,
+      "intent": {
+        "type": "reverse_birth",
+        "year_range": null,
+        "occupation_keywords": [],
+        "entity_names": [],
+        "era_keywords": [],
+        "location": "cork",
+        "place_query_type": "reverse_birth",
+        "gender_filter": null
+      },
+      "answer": "Michael Ahern and Patrick Ahern, two notable Irish hurlers, and Mary Aikenhead, a Catholic institute and hospital founder, were all born in Cork, Ireland [1, 2, 3]. Michael Ahern, born on June 22, 1905, was a prominent hurler who lived a relatively short life, passing away on December 29, 1946, at the age of 41 [1]. Patrick Ahern, on the other hand, was born on October 21, 1900, and lived a longer life, dying on October 2, 1971, at the age of 71 [2]. Mary Aikenhead, born on January 19, 1787, was a philanthropist, nun, and religious sister who dedicated her life to founding Catholic institutes and hospitals, and she passed away on July 22, 1858 [3].\n\nAll three individuals have made significant contributions to their respective fields, with Michael and Patrick Ahern being notable figures in Irish hurling [1, 2], and Mary Aikenhead being a pioneering figure in Catholic education and healthcare [3]. Their birthplace of Cork, Ireland, is a city with a rich history and cultural heritage, and these individuals are a testament to the city's contributions to Irish society.\n\nThe lives and achievements of Michael Ahern, Patrick Ahern, and Mary Aikenhead are well-documented in the Dictionary of Irish Biography, which provides a comprehensive account of their lives, occupations, and key achievements [1, 2, 3]. According to these sources, Michael Ahern was an active hurler during the period of 1905-1946 [1], while Patrick Ahern was active from 1900-1971 [2]. Mary Aikenhead, on the other hand, was a prominent figure in Catholic education and healthcare during the 19th century [3].\n\nFull biographical records for these individuals are available in the VRTI Knowledge Graph: \nMichael Ahern: https://kg.virtualtreasury.ie/person/Ahern_Michael_c20/v1z1nr5\nPatrick Ahern: https://kg.virtualtreasury.ie/person/Ahern_Patrick_c20/v1p3y1q\nMary Aikenhead: https://kg.virtualtreasury.ie/person/Aikenhead_Mary_c19/v1v2z9j\nFull record in the VRTI Knowledge Graph.",
+      "sparql_query": "PREFIX crm: <http://erlangen-crm.org/current/>\nPREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n\nSELECT ?person ?fullName ?gender ?era ?century\n       ?birthYear ?deathYear ?floruitLower ?floruitUpper\n       ?wikidata ?dib\n       (GROUP_CONCAT(DISTINCT ?birthPlace; separator=\", \") AS ?birthPlaces)\n       (GROUP_CONCAT(DISTINCT ?deathPlace; separator=\", \") AS ?deathPlaces)\nFROM <https://kg.virtualtreasury.ie/graph/DIB-v1>\nFROM <https://kg.virtualtreasury.ie/graph/present-day-places-v1>\nWHERE {\n    ?person a crm:E21_Person ;\n            crm:P1_is_identified_by ?nameResource .\n    ?nameResource crm:P2_has_type vrti:Name ;\n                  rdfs:label ?fullName .\n\n    OPTIONAL { ?person crm:P2_has_type ?gender }\n    OPTIONAL { ?person vrti:VRTI_ERA ?era }\n    OPTIONAL { ?person vrti:century  ?century }\n    OPTIONAL { ?person owl:sameAs ?wikidata }\n    OPTIONAL { ?person crm:P71i_is_listed_in ?dib }\n\n    OPTIONAL {\n        ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person .\n        OPTIONAL {\n            ?birthEvent crm:P4_has_time-span ?birthSpan .\n            ?birthSpan crm:P82b_end_of_the_end ?birthYear .\n        }\n        OPTIONAL {\n            ?birthEvent crm:P7_took_place_at ?birthPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?birthPlaceRes rdfs:label ?birthPlace .\n                FILTER(LANG(?birthPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?deathEvent a crm:E69_Death ;\n                    crm:P93_took_out_of_existence ?person .\n        OPTIONAL {\n            ?deathEvent crm:P4_has_time-span ?deathSpan .\n            ?deathSpan crm:P82b_end_of_the_end ?deathYear .\n        }\n        OPTIONAL {\n            ?deathEvent crm:P7_took_place_at ?deathPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?deathPlaceRes rdfs:label ?deathPlace .\n                FILTER(LANG(?deathPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?floruitEvent crm:P2_has_type vrti:Floruit ;\n                      crm:P4_has_time-span ?floruitSpan ;\n                      (crm:P12_occurred_in_the_presence_of | crm:P11_had_participant) ?person .\n        ?floruitSpan crm:P81a_end_of_the_begin ?floruitLower ;\n                     crm:P82b_end_of_the_end   ?floruitUpper .\n    }\n    ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person ;\n                    crm:P7_took_place_at ?bornPlaceRes .\n    GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n        ?bornPlaceRes rdfs:label ?bornPlaceLabel .\n        FILTER(LANG(?bornPlaceLabel) = \"en\")\n        FILTER(CONTAINS(LCASE(?bornPlaceLabel), \"cork\"))\n    }\n    \n}\nGROUP BY ?person ?fullName ?gender ?era ?century\n         ?birthYear ?deathYear ?floruitLower ?floruitUpper\n         ?wikidata ?dib\nORDER BY (IF(BOUND(?wikidata), 0, 1)) (IF(BOUND(?dib), 0, 1)) ?fullName\nLIMIT 10",
+      "elapsed": 9.15
+    },
+    {
+      "idx": 16,
+      "category": "REVERSE-lived",
+      "question": "Famous people from Dublin",
+      "grade": "PASS",
+      "vrti_used": true,
+      "expect_vrti": true,
+      "vrti_ok": true,
+      "vrti_src_count": 3,
+      "wiki_src_count": 2,
+      "kw_found": 1,
+      "kw_total": 1,
+      "kw_list": [
+        "Dublin"
+      ],
+      "kw_ok": true,
+      "intent": {
+        "type": "lived_in",
+        "year_range": null,
+        "occupation_keywords": [],
+        "entity_names": [],
+        "era_keywords": [],
+        "location": "dublin",
+        "place_query_type": "lived_in",
+        "gender_filter": null
+      },
+      "answer": "Dublin, the capital city of Ireland, has been the birthplace of numerous notable individuals who have made significant contributions to various fields. Among them are William Augustus Adam, Michael Adams, and Robert Adams, who are listed in the Dictionary of Irish Biography [1, 2, 3]. \n\nWilliam Augustus Adam, born on 27 May 1865 in Dublin, Ireland [1], was an Irish historical figure who lived until 18 October 1940. He died in Brabourne, England, at the age of 75 [1]. Adam's active period spanned from 1865 to 1940, and he is categorized as a figure from the Modern Post 1922 era [1]. Unfortunately, the sources do not specify his key role, occupation, or major achievements.\n\nAnother notable individual from Dublin is Michael Adams, born on 22 June 1937 [2]. He was an Irish historical figure who lived until 13 February 2009, dying in Dublin, Ireland, at the age of 72 [2]. Like Adam, Adams is also categorized as a figure from the Modern Post 1922 era [2]. However, the sources do not provide information on his occupation or key achievements.\n\nRobert Adams, born on 31 December 1791 in Dublin, Ireland [3], was an Irish historical figure who lived until 13 January 1875. He died in Dublin, Ireland, at the age of 84 [3]. Adams is categorized as a figure from the Modern 1750-1922 era [3]. Unfortunately, the sources do not specify his key role, occupation, or major achievements.\n\nWhile the Dictionary of Irish Biography provides valuable information on these individuals, it does not offer a comprehensive list of famous people from Dublin. For a broader understanding of Dublin's history and its notable residents, one may need to consult additional sources, such as Wikipedia [4, 5], which provide narrative context on the city and its people.\n\nFull biographical records for these individuals are available in the VRTI Knowledge Graph: \nWilliam Augustus Adam: https://kg.virtualtreasury.ie/person/Adam_William-Augustus_c20/v14bw1j\nMichael Adams: https://kg.virtualtreasury.ie/person/Adams_Michael_c21/v1zkt28\nRobert Adams: https://kg.virtualtreasury.ie/person/Adams_Robert_c19/v111qvk \nFull record in the VRTI Knowledge Graph: https://kg.virtualtreasury.ie/person/Adam_William-Augustus_c20/v14bw1j, https://kg.virtualtreasury.ie/person/Adams_Michael_c21/v1zkt28, https://kg.virtualtreasury.ie/person/Adams_Robert_c19/v111qvk",
+      "sparql_query": "PREFIX crm: <http://erlangen-crm.org/current/>\nPREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n\nSELECT ?person ?fullName ?gender ?era ?century\n       ?birthYear ?deathYear ?floruitLower ?floruitUpper\n       ?wikidata ?dib\n       (GROUP_CONCAT(DISTINCT ?birthPlace; separator=\", \") AS ?birthPlaces)\n       (GROUP_CONCAT(DISTINCT ?deathPlace; separator=\", \") AS ?deathPlaces)\nFROM <https://kg.virtualtreasury.ie/graph/DIB-v1>\nFROM <https://kg.virtualtreasury.ie/graph/present-day-places-v1>\nWHERE {\n    ?person a crm:E21_Person ;\n            crm:P1_is_identified_by ?nameResource .\n    ?nameResource crm:P2_has_type vrti:Name ;\n                  rdfs:label ?fullName .\n\n    OPTIONAL { ?person crm:P2_has_type ?gender }\n    OPTIONAL { ?person vrti:VRTI_ERA ?era }\n    OPTIONAL { ?person vrti:century  ?century }\n    OPTIONAL { ?person owl:sameAs ?wikidata }\n    OPTIONAL { ?person crm:P71i_is_listed_in ?dib }\n\n    OPTIONAL {\n        ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person .\n        OPTIONAL {\n            ?birthEvent crm:P4_has_time-span ?birthSpan .\n            ?birthSpan crm:P82b_end_of_the_end ?birthYear .\n        }\n        OPTIONAL {\n            ?birthEvent crm:P7_took_place_at ?birthPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?birthPlaceRes rdfs:label ?birthPlace .\n                FILTER(LANG(?birthPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?deathEvent a crm:E69_Death ;\n                    crm:P93_took_out_of_existence ?person .\n        OPTIONAL {\n            ?deathEvent crm:P4_has_time-span ?deathSpan .\n            ?deathSpan crm:P82b_end_of_the_end ?deathYear .\n        }\n        OPTIONAL {\n            ?deathEvent crm:P7_took_place_at ?deathPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?deathPlaceRes rdfs:label ?deathPlace .\n                FILTER(LANG(?deathPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?floruitEvent crm:P2_has_type vrti:Floruit ;\n                      crm:P4_has_time-span ?floruitSpan ;\n                      (crm:P12_occurred_in_the_presence_of | crm:P11_had_participant) ?person .\n        ?floruitSpan crm:P81a_end_of_the_begin ?floruitLower ;\n                     crm:P82b_end_of_the_end   ?floruitUpper .\n    }\n    {\n        ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person ;\n                    crm:P7_took_place_at ?assocPlace .\n    } UNION {\n        ?deathEvent a crm:E69_Death ;\n                    crm:P93_took_out_of_existence ?person ;\n                    crm:P7_took_place_at ?assocPlace .\n    }\n    GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n        ?assocPlace rdfs:label ?assocLabel .\n        FILTER(LANG(?assocLabel) = \"en\")\n        FILTER(CONTAINS(LCASE(?assocLabel), \"dublin\"))\n    }\n    \n}\nGROUP BY ?person ?fullName ?gender ?era ?century\n         ?birthYear ?deathYear ?floruitLower ?floruitUpper\n         ?wikidata ?dib\nORDER BY (IF(BOUND(?wikidata), 0, 1)) (IF(BOUND(?dib), 0, 1)) ?fullName\nLIMIT 15",
+      "elapsed": 9.56
+    },
+    {
+      "idx": 17,
+      "category": "GENDER",
+      "question": "Name famous Irish women from history",
+      "grade": "FAIL",
+      "vrti_used": false,
+      "expect_vrti": true,
+      "vrti_ok": false,
+      "vrti_src_count": 0,
+      "wiki_src_count": 5,
+      "kw_found": 0,
+      "kw_total": 2,
+      "kw_list": [],
+      "kw_ok": false,
+      "intent": {
+        "type": "general",
+        "year_range": null,
+        "occupation_keywords": [],
+        "entity_names": [],
+        "era_keywords": [],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": "female"
+      },
+      "answer": "Error generating response: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98294, Requested 2148. Please try again in 6m21.888s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "sparql_query": "PREFIX crm: <http://erlangen-crm.org/current/>\nPREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n\nSELECT ?person ?fullName ?gender ?era ?century\n       ?birthYear ?deathYear ?floruitLower ?floruitUpper\n       ?wikidata ?dib\n       (GROUP_CONCAT(DISTINCT ?birthPlace; separator=\", \") AS ?birthPlaces)\n       (GROUP_CONCAT(DISTINCT ?deathPlace; separator=\", \") AS ?deathPlaces)\nFROM <https://kg.virtualtreasury.ie/graph/DIB-v1>\nFROM <https://kg.virtualtreasury.ie/graph/present-day-places-v1>\nWHERE {\n    ?person a crm:E21_Person ;\n            crm:P1_is_identified_by ?nameResource .\n    ?nameResource crm:P2_has_type vrti:Name ;\n                  rdfs:label ?fullName .\n\n    OPTIONAL { ?person crm:P2_has_type ?gender }\n    OPTIONAL { ?person vrti:VRTI_ERA ?era }\n    OPTIONAL { ?person vrti:century  ?century }\n    OPTIONAL { ?person owl:sameAs ?wikidata }\n    OPTIONAL { ?person crm:P71i_is_listed_in ?dib }\n\n    OPTIONAL {\n        ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person .\n        OPTIONAL {\n            ?birthEvent crm:P4_has_time-span ?birthSpan .\n            ?birthSpan crm:P82b_end_of_the_end ?birthYear .\n        }\n        OPTIONAL {\n            ?birthEvent crm:P7_took_place_at ?birthPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?birthPlaceRes rdfs:label ?birthPlace .\n                FILTER(LANG(?birthPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?deathEvent a crm:E69_Death ;\n                    crm:P93_took_out_of_existence ?person .\n        OPTIONAL {\n            ?deathEvent crm:P4_has_time-span ?deathSpan .\n            ?deathSpan crm:P82b_end_of_the_end ?deathYear .\n        }\n        OPTIONAL {\n            ?deathEvent crm:P7_took_place_at ?deathPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?deathPlaceRes rdfs:label ?deathPlace .\n                FILTER(LANG(?deathPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?floruitEvent crm:P2_has_type vrti:Floruit ;\n                      crm:P4_has_time-span ?floruitSpan ;\n                      (crm:P12_occurred_in_the_presence_of | crm:P11_had_participant) ?person .\n        ?floruitSpan crm:P81a_end_of_the_begin ?floruitLower ;\n                     crm:P82b_end_of_the_end   ?floruitUpper .\n    }\n    ?person crm:P2_has_type <https://www.w3id.org/virtual-treasury/ontology#Female> .\n    \n}\nGROUP BY ?person ?fullName ?gender ?era ?century\n         ?birthYear ?deathYear ?floruitLower ?floruitUpper\n         ?wikidata ?dib\nORDER BY (IF(BOUND(?wikidata), 0, 1)) (IF(BOUND(?dib), 0, 1)) ?fullName\nLIMIT 10",
+      "elapsed": 6.98
+    },
+    {
+      "idx": 18,
+      "category": "EVENT",
+      "question": "What was the Easter Rising of 1916?",
+      "grade": "PARTIAL",
+      "vrti_used": false,
+      "expect_vrti": false,
+      "vrti_ok": true,
+      "vrti_src_count": 0,
+      "wiki_src_count": 4,
+      "kw_found": 0,
+      "kw_total": 3,
+      "kw_list": [],
+      "kw_ok": false,
+      "intent": {
+        "type": "general",
+        "year_range": null,
+        "occupation_keywords": [],
+        "entity_names": [],
+        "era_keywords": [],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "Error generating response: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98288, Requested 2255. Please try again in 7m49.152s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "sparql_query": null,
+      "elapsed": 5.43
+    },
+    {
+      "idx": 19,
+      "category": "EVENT",
+      "question": "Explain the Great Famine in Ireland",
+      "grade": "PARTIAL",
+      "vrti_used": false,
+      "expect_vrti": false,
+      "vrti_ok": true,
+      "vrti_src_count": 0,
+      "wiki_src_count": 5,
+      "kw_found": 0,
+      "kw_total": 3,
+      "kw_list": [],
+      "kw_ok": false,
+      "intent": {
+        "type": "general",
+        "year_range": null,
+        "occupation_keywords": [],
+        "entity_names": [],
+        "era_keywords": [],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "Error generating response: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98282, Requested 2287. Please try again in 8m11.616s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "sparql_query": null,
+      "elapsed": 5.14
+    },
+    {
+      "idx": 20,
+      "category": "EVENT",
+      "question": "What was the Celtic Tiger economy?",
+      "grade": "PARTIAL",
+      "vrti_used": false,
+      "expect_vrti": false,
+      "vrti_ok": true,
+      "vrti_src_count": 0,
+      "wiki_src_count": 3,
+      "kw_found": 0,
+      "kw_total": 3,
+      "kw_list": [],
+      "kw_ok": false,
+      "intent": {
+        "type": "general",
+        "year_range": null,
+        "occupation_keywords": [],
+        "entity_names": [],
+        "era_keywords": [],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "Error generating response: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98276, Requested 2492. Please try again in 11m3.552s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "sparql_query": null,
+      "elapsed": 5.27
+    },
+    {
+      "idx": 21,
+      "category": "EVENT+PERSON",
+      "question": "What was Michael Collins' role in the War of Independence?",
+      "grade": "PARTIAL",
+      "vrti_used": true,
+      "expect_vrti": true,
+      "vrti_ok": true,
+      "vrti_src_count": 1,
+      "wiki_src_count": 3,
+      "kw_found": 0,
+      "kw_total": 2,
+      "kw_list": [],
+      "kw_ok": false,
+      "intent": {
+        "type": "general",
+        "year_range": null,
+        "occupation_keywords": [],
+        "entity_names": [
+          "Michael Collins"
+        ],
+        "era_keywords": [],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "Error generating response: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kb8xhqyaefkrgq5tjfnedcnw` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98270, Requested 2132. Please try again in 5m47.328s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "sparql_query": "PREFIX crm: <http://erlangen-crm.org/current/>\nPREFIX vrti: <https://www.w3id.org/virtual-treasury/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n\nSELECT ?person ?fullName ?gender ?era ?century\n       ?birthYear ?deathYear ?floruitLower ?floruitUpper\n       ?wikidata ?dib\n       (GROUP_CONCAT(DISTINCT ?birthPlace; separator=\", \") AS ?birthPlaces)\n       (GROUP_CONCAT(DISTINCT ?deathPlace; separator=\", \") AS ?deathPlaces)\nFROM <https://kg.virtualtreasury.ie/graph/DIB-v1>\nFROM <https://kg.virtualtreasury.ie/graph/present-day-places-v1>\nWHERE {\n    ?person a crm:E21_Person ;\n            crm:P1_is_identified_by ?nameResource .\n    ?nameResource crm:P2_has_type vrti:Name ;\n                  rdfs:label ?fullName .\n\n    OPTIONAL { ?person crm:P2_has_type ?gender }\n    OPTIONAL { ?person vrti:VRTI_ERA ?era }\n    OPTIONAL { ?person vrti:century  ?century }\n    OPTIONAL { ?person owl:sameAs ?wikidata }\n    OPTIONAL { ?person crm:P71i_is_listed_in ?dib }\n\n    OPTIONAL {\n        ?birthEvent a crm:E67_Birth ;\n                    crm:P98_brought_into_life ?person .\n        OPTIONAL {\n            ?birthEvent crm:P4_has_time-span ?birthSpan .\n            ?birthSpan crm:P82b_end_of_the_end ?birthYear .\n        }\n        OPTIONAL {\n            ?birthEvent crm:P7_took_place_at ?birthPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?birthPlaceRes rdfs:label ?birthPlace .\n                FILTER(LANG(?birthPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?deathEvent a crm:E69_Death ;\n                    crm:P93_took_out_of_existence ?person .\n        OPTIONAL {\n            ?deathEvent crm:P4_has_time-span ?deathSpan .\n            ?deathSpan crm:P82b_end_of_the_end ?deathYear .\n        }\n        OPTIONAL {\n            ?deathEvent crm:P7_took_place_at ?deathPlaceRes .\n            GRAPH <https://kg.virtualtreasury.ie/graph/present-day-places-v1> {\n                ?deathPlaceRes rdfs:label ?deathPlace .\n                FILTER(LANG(?deathPlace) = \"en\")\n            }\n        }\n    }\n\n    OPTIONAL {\n        ?floruitEvent crm:P2_has_type vrti:Floruit ;\n                      crm:P4_has_time-span ?floruitSpan ;\n                      (crm:P12_occurred_in_the_presence_of | crm:P11_had_participant) ?person .\n        ?floruitSpan crm:P81a_end_of_the_begin ?floruitLower ;\n                     crm:P82b_end_of_the_end   ?floruitUpper .\n    }\n    \n    FILTER(CONTAINS(LCASE(?fullName), \"collins\"))\n}\nGROUP BY ?person ?fullName ?gender ?era ?century\n         ?birthYear ?deathYear ?floruitLower ?floruitUpper\n         ?wikidata ?dib\nORDER BY (IF(BOUND(?wikidata), 0, 1)) (IF(BOUND(?dib), 0, 1)) ?fullName\nLIMIT 10",
+      "elapsed": 5.13
+    },
+    {
+      "idx": 22,
+      "category": "PLACE",
+      "question": "Tell me about the history of Dublin",
+      "grade": "PASS",
+      "vrti_used": false,
+      "expect_vrti": false,
+      "vrti_ok": true,
+      "vrti_src_count": 0,
+      "wiki_src_count": 5,
+      "kw_found": 1,
+      "kw_total": 2,
+      "kw_list": [
+        "Dublin"
+      ],
+      "kw_ok": true,
+      "intent": {
+        "type": "general",
+        "year_range": null,
+        "occupation_keywords": [],
+        "entity_names": [],
+        "era_keywords": [],
+        "location": null,
+        "place_query_type": "",
+        "gender_filter": null
+      },
+      "answer": "The question posed is about the history of Dublin, but the provided sources do not directly relate to the history of Dublin. Instead, they appear to focus on Galway, with references to books and essays about the history of Galway [1], [2], [3], [4], and a specific study on scribes of Irish manuscripts in Galway [5]. \n\nGiven the sources do not provide information on Dublin, it's challenging to construct a detailed answer about the history of Dublin based on the provided references. The sources do not specify any key events, dates, or figures directly related to Dublin's history.\n\nTo provide a meaningful response, it would be necessary to consult sources that directly address the history of Dublin. However, based on the instruction to strictly follow the provided sources and the source hierarchy, it must be acknowledged that the sources do not contain information about Dublin.\n\nTherefore, without relevant sources, the history of Dublin cannot be accurately discussed within the constraints of the provided information. For a comprehensive understanding of Dublin's history, it would be essential to consult historical texts, academic studies, or reputable sources that focus specifically on Dublin.\n\nSince the provided sources do not relate to Dublin and there are no VRTI-KG / Dictionary of Irish Biography sources to cite for this topic, the answer must conclude here, highlighting the need for appropriate sources to discuss the history of Dublin accurately.",
+      "sparql_query": null,
+      "elapsed": 1.62
+    }
+  ]
+}
